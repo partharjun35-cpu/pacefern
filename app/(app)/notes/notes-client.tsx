@@ -27,6 +27,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import type { Chapter, Note, Subject } from "@/lib/types";
 import { cn, formatTimestamp, getErrorMessage, truncate } from "@/lib/utils";
@@ -53,6 +54,7 @@ function noteSnippet(content: string, max = 170): string {
 
 export function NotesClient() {
   const { toast } = useToast();
+  const t = useT();
   const [notes, setNotes] = useState<Note[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -274,16 +276,16 @@ export function NotesClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="Notes"
-        title="Your study notebook, organized."
-        description="Write notes by subject and chapter, search everything in seconds, and keep the best AI explanations close."
+        eyebrow={t("notes.eyebrow")}
+        title={t("notes.title")}
+        description={t("notes.description")}
         actions={
           <>
             <Link href="/assistant" className="btn btn-secondary">
-              <Sparkles className="h-4 w-4 text-accent" /> Generate with AI
+              <Sparkles className="h-4 w-4 text-accent" /> {t("notes.generateWithAI")}
             </Link>
             <button type="button" onClick={openNew} className="btn btn-primary">
-              <Plus className="h-4 w-4" /> New note
+              <Plus className="h-4 w-4" /> {t("notes.newNote")}
             </button>
           </>
         }
@@ -300,7 +302,7 @@ export function NotesClient() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             className="input py-2.5 pl-10 pr-9 text-[13px]"
-            placeholder="Search titles, content, subjects and chapters…"
+            placeholder={t("notes.searchPlaceholder")}
             aria-label="Search notes"
           />
           {search && (
@@ -321,17 +323,17 @@ export function NotesClient() {
             className="input py-2.5 text-xs sm:w-48"
             aria-label="Filter notes by subject"
           >
-            <option value="all">All subjects ({notes.length})</option>
+            <option value="all">{t("notes.allSubjects")} ({notes.length})</option>
             {subjects.map((subject) => (
               <option key={subject.id} value={subject.id}>
                 {subject.name} ({subjectsWithCounts.get(subject.id) ?? 0})
               </option>
             ))}
-            <option value="none">Unfiled</option>
+            <option value="none">{t("notes.unfiled")}</option>
           </select>
           {hasFilters && (
             <button type="button" onClick={clearFilters} className="btn btn-secondary btn-sm">
-              <X className="h-3.5 w-3.5" /> Clear
+              <X className="h-3.5 w-3.5" /> {t("common.clear")}
             </button>
           )}
         </div>
@@ -342,12 +344,12 @@ export function NotesClient() {
           {notes.length === 0 ? (
             <EmptyState
               icon={NotebookPen}
-              title="Your notebook is empty"
-              description="Write your first note, or ask the AI assistant to explain a topic and save the answer here."
+              title={t("notes.notebookEmpty")}
+              description={t("notes.notebookEmptyDesc")}
               action={
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <button type="button" onClick={openNew} className="btn btn-primary btn-sm">
-                    <Plus className="h-3.5 w-3.5" /> Write your first note
+                    <Plus className="h-3.5 w-3.5" /> {t("notes.writeFirstNote")}
                   </button>
                   <Link href="/assistant" className="btn btn-secondary btn-sm">
                     <Sparkles className="h-3.5 w-3.5 text-accent" /> Generate with AI
@@ -359,11 +361,11 @@ export function NotesClient() {
           ) : (
             <EmptyState
               icon={Search}
-              title="No notes match your search"
-              description="Try a shorter search term or choose a different subject filter."
+              title={t("notes.noMatch")}
+              description={t("notes.noMatchDesc")}
               action={
                 <button type="button" onClick={clearFilters} className="btn btn-secondary btn-sm">
-                  <X className="h-3.5 w-3.5" /> Clear filters
+                  <X className="h-3.5 w-3.5" /> {t("tasks.clearFilters")}
                 </button>
               }
               className="py-16"
@@ -384,7 +386,7 @@ export function NotesClient() {
                         {subject ? (
                           <SubjectPill name={subject.name} color={subject.color} className="font-semibold" />
                         ) : (
-                          <span className="text-[11px] font-semibold text-muted">Unfiled</span>
+                          <span className="text-[11px] font-semibold text-muted">{t("notes.unfiled")}</span>
                         )}
                         {chapter && (
                           <>
@@ -421,14 +423,14 @@ export function NotesClient() {
                       onClick={() => setViewing(note)}
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold text-ink-2 transition hover:bg-panel hover:text-ink"
                     >
-                      <Eye className="h-3.5 w-3.5" /> Read
+                      <Eye className="h-3.5 w-3.5" /> {t("notes.read")}
                     </button>
                     <button
                       type="button"
                       onClick={() => openEdit(note)}
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold text-ink-2 transition hover:bg-panel hover:text-ink"
                     >
-                      <Pencil className="h-3.5 w-3.5" /> Edit
+                      <Pencil className="h-3.5 w-3.5" /> {t("common.edit")}
                     </button>
                     <button
                       type="button"
@@ -454,7 +456,7 @@ export function NotesClient() {
       <Modal
         open={viewing !== null}
         onClose={() => setViewing(null)}
-        title={viewing?.title ?? "Note"}
+        title={viewing?.title ?? t("notes.note")}
         description={
           viewing
             ? `${viewing.subject_id ? subjectMap.get(viewing.subject_id)?.name ?? "Unfiled" : "Unfiled"}${
@@ -469,13 +471,13 @@ export function NotesClient() {
           viewing ? (
             <>
               <button type="button" onClick={() => askDelete(viewing)} className="btn btn-danger sm:mr-auto">
-                <Trash2 className="h-4 w-4" /> Delete
+                <Trash2 className="h-4 w-4" /> {t("common.delete")}
               </button>
               <button type="button" onClick={() => setViewing(null)} className="btn btn-secondary">
-                Close
+                {t("common.close")}
               </button>
               <button type="button" onClick={() => openEdit(viewing)} className="btn btn-primary">
-                <Pencil className="h-4 w-4" /> Edit note
+                <Pencil className="h-4 w-4" /> {t("notes.editNote")}
               </button>
             </>
           ) : undefined
@@ -491,7 +493,7 @@ export function NotesClient() {
             {viewing.content.trim() ? (
               <Markdown content={viewing.content} />
             ) : (
-              <p className="text-sm text-muted">This note has no content yet.</p>
+              <p className="text-sm text-muted">{t("notes.noContentYet")}</p>
             )}
           </div>
         )}
@@ -503,25 +505,25 @@ export function NotesClient() {
         onClose={() => {
           if (!saving) setModalOpen(false);
         }}
-        title={editing ? "Edit note" : "New note"}
-        description={editing ? "Update your note. Markdown formatting such as ## headings and - lists is supported." : "Capture a class explanation, a summary or your own revision points."}
+        title={editing ? t("notes.editNote") : t("notes.newNote")}
+        description={editing ? t("notes.editNoteDesc") : t("notes.newNoteDesc")}
         size="lg"
         closeDisabled={saving}
         footer={
           <>
             <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn btn-secondary">
-              Cancel
+              {t("common.cancel")}
             </button>
             <button type="button" onClick={() => void handleSave()} disabled={saving} className="btn btn-primary">
               {saving ? <Loader2 className="spinner h-4 w-4" /> : editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-              {saving ? "Saving…" : editing ? "Save changes" : "Save note"}
+              {saving ? t("common.saving") : editing ? t("tasks.saveChanges") : t("notes.saveNote")}
             </button>
           </>
         }
       >
         {formError && <ErrorBanner message={formError} />}
         <div className="space-y-4">
-          <Labeled label="Title" htmlFor="note-title">
+                      <Labeled label={t("tasks.taskTitle")} htmlFor="note-title">
             <input
               id="note-title"
               value={form.title}
@@ -533,7 +535,7 @@ export function NotesClient() {
           </Labeled>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Labeled label="Subject" htmlFor="note-subject">
+            <Labeled label={t("tasks.subject")} htmlFor="note-subject">
               <select
                 id="note-subject"
                 value={form.subject_id}
@@ -550,7 +552,7 @@ export function NotesClient() {
                 ))}
               </select>
             </Labeled>
-            <Labeled label="Chapter" htmlFor="note-chapter">
+            <Labeled label={t("notes.chapter")} htmlFor="note-chapter">
               <select
                 id="note-chapter"
                 value={form.chapter_id}
@@ -559,11 +561,11 @@ export function NotesClient() {
                 disabled={!form.subject_id || formChapters.length === 0}
               >
                 <option value="">
-                  {!form.subject_id
-                    ? "Pick a subject first"
+                                        {!form.subject_id
+                    ? t("notes.pickSubjectFirst")
                     : formChapters.length === 0
-                      ? "No chapters yet"
-                      : "No specific chapter"}
+                      ? t("notes.noChaptersYet")
+                      : t("notes.noSpecificChapter")}
                 </option>
                 {formChapters.map((chapter) => (
                   <option key={chapter.id} value={chapter.id}>
@@ -576,7 +578,7 @@ export function NotesClient() {
 
           <div>
             <div className="mb-1.5 flex items-center justify-between gap-3">
-              <span className="label mb-0">Content</span>
+              <span className="label mb-0">{t("notes.content")}</span>
               <div className="flex rounded-lg border border-line bg-panel-2 p-0.5">
                 {(["write", "preview"] as const).map((tab) => (
                   <button
@@ -611,7 +613,7 @@ export function NotesClient() {
                 {form.content.trim() ? (
                   <Markdown content={form.content} />
                 ) : (
-                  <p className="text-[13px] text-muted">Nothing to preview yet. Switch to Write and add some content.</p>
+                  <p className="text-[13px] text-muted">{t("notes.nothingToPreview")}</p>
                 )}
               </div>
             )}
@@ -619,7 +621,7 @@ export function NotesClient() {
           {editing?.source === "ai" && (
             <p className="flex items-center gap-2 text-[11px] leading-5 text-muted">
               <BookOpen className="h-3.5 w-3.5 shrink-0" />
-              This note was saved from the AI assistant. Editing keeps the AI label.
+              {t("notes.savedFromAI")}
             </p>
           )}
         </div>
@@ -632,9 +634,9 @@ export function NotesClient() {
           setDeleteTarget(null);
         }}
         onConfirm={handleDelete}
-        title="Delete this note?"
-        message={`“${deleteTarget?.title ?? "This note"}” will be permanently removed. This cannot be undone.`}
-        confirmLabel="Delete note"
+        title={t("notes.deleteNote")}
+        message={`${t("notes.deleteNoteMsg")} ${deleteTarget?.title ?? t("notes.thisNote")}`}
+        confirmLabel={t("notes.deleteNote")}
         loading={deleting}
       />
     </div>

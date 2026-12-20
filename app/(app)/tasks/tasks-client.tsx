@@ -28,6 +28,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import { PRIORITIES } from "@/lib/constants";
 import type { Priority, Subject, Task } from "@/lib/types";
@@ -65,6 +66,7 @@ function emptyTaskForm(): TaskFormState {
 
 export function TasksClient() {
   const { toast } = useToast();
+  const t = useT();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -295,21 +297,21 @@ export function TasksClient() {
   }
 
   const filterTabs: { id: StatusFilter; label: string; count: number }[] = [
-    { id: "all", label: "All", count: counts.all },
-    { id: "pending", label: "Pending", count: counts.pending },
-    { id: "overdue", label: "Overdue", count: counts.overdue },
-    { id: "completed", label: "Completed", count: counts.completed },
+    { id: "all", label: t("tasks.filterAll"), count: counts.all },
+    { id: "pending", label: t("tasks.filterPending"), count: counts.pending },
+    { id: "overdue", label: t("tasks.filterOverdue"), count: counts.overdue },
+    { id: "completed", label: t("tasks.filterCompleted"), count: counts.completed },
   ];
 
   return (
     <div>
       <PageHeader
-        eyebrow="Task manager"
-        title="Homework, assignments, done."
-        description="Capture every deadline, set its priority and check it off when it is finished. Overdue work stays visible."
+        eyebrow={t("tasks.eyebrow")}
+        title={t("tasks.title")}
+        description={t("tasks.description")}
         actions={
           <button type="button" onClick={openNew} className="btn btn-primary">
-            <Plus className="h-4 w-4" /> Add task
+            <Plus className="h-4 w-4" /> {t("tasks.addTask")}
           </button>
         }
       />
@@ -318,10 +320,10 @@ export function TasksClient() {
 
       <div className="stagger mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { label: "Pending tasks", value: counts.pending, icon: Clock3, tone: "bg-accent-soft text-accent" },
-          { label: "Overdue", value: counts.overdue, icon: AlertTriangle, tone: "bg-rose-500/10 text-rose-500" },
-          { label: "Due today", value: counts.dueToday, icon: CalendarClock, tone: "bg-amber-500/10 text-amber-500" },
-          { label: "Completed", value: counts.completed, icon: CheckCircle2, tone: "bg-emerald-500/10 text-emerald-500" },
+          { label: t("tasks.pendingTasks"), value: counts.pending, icon: Clock3, tone: "bg-accent-soft text-accent" },
+          { label: t("tasks.overdue"), value: counts.overdue, icon: AlertTriangle, tone: "bg-rose-500/10 text-rose-500" },
+          { label: t("tasks.dueToday"), value: counts.dueToday, icon: CalendarClock, tone: "bg-amber-500/10 text-amber-500" },
+          { label: t("tasks.completed"), value: counts.completed, icon: CheckCircle2, tone: "bg-emerald-500/10 text-emerald-500" },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -346,9 +348,9 @@ export function TasksClient() {
         >
           <AlertTriangle className="h-4 w-4 shrink-0 text-rose-500" />
           <p className="flex-1 text-[13px] font-semibold text-rose-500">
-            {counts.overdue} overdue task{counts.overdue === 1 ? "" : "s"} need attention. Show them now.
+            {counts.overdue} {t("tasks.overdueTasksNeedAttention")}
           </p>
-          <span className="text-xs font-bold text-rose-500">View overdue →</span>
+          <span className="text-xs font-bold text-rose-500">{t("tasks.viewOverdue")}</span>
         </button>
       )}
 
@@ -415,11 +417,11 @@ export function TasksClient() {
           tasks.length === 0 ? (
             <EmptyState
               icon={ListChecks}
-              title="No tasks yet"
-              description="Add your first homework or assignment. Set a deadline and priority so nothing slips through."
+              title={t("tasks.noTasksYet")}
+              description={t("tasks.noTasksDesc")}
               action={
                 <button type="button" onClick={openNew} className="btn btn-primary btn-sm">
-                  <Plus className="h-3.5 w-3.5" /> Add your first task
+                  <Plus className="h-3.5 w-3.5" /> {t("tasks.addFirstTask")}
                 </button>
               }
               className="py-16"
@@ -427,11 +429,11 @@ export function TasksClient() {
           ) : (
             <EmptyState
               icon={Search}
-              title="No tasks match these filters"
-              description="Try a different status, subject or search term. Your tasks are still here."
+              title={t("tasks.noMatch")}
+              description={t("tasks.noMatchDesc")}
               action={
                 <button type="button" onClick={clearFilters} className="btn btn-secondary btn-sm">
-                  <X className="h-3.5 w-3.5" /> Clear filters
+                  <X className="h-3.5 w-3.5" /> {t("tasks.clearFilters")}
                 </button>
               }
               className="py-16"
@@ -564,24 +566,24 @@ export function TasksClient() {
         onClose={() => {
           if (!saving) setModalOpen(false);
         }}
-        title={editing ? "Edit task" : "Add a task"}
-        description={editing ? "Update the details or move the deadline." : "Homework, assignments, readings and anything else with a deadline."}
+        title={editing ? t("tasks.editTask") : t("tasks.addTask")}
+        description={editing ? t("tasks.editTaskDesc") : t("tasks.addTaskDesc")}
         closeDisabled={saving}
         footer={
           <>
             <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn btn-secondary">
-              Cancel
+              {t("common.cancel")}
             </button>
             <button type="button" onClick={() => void handleSave()} disabled={saving} className="btn btn-primary">
               {saving ? <Loader2 className="spinner h-4 w-4" /> : editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-              {saving ? "Saving…" : editing ? "Save changes" : "Add task"}
+              {saving ? t("common.saving") : editing ? t("tasks.saveChanges") : t("tasks.addTask")}
             </button>
           </>
         }
       >
         {formError && <ErrorBanner message={formError} />}
         <div className="space-y-4">
-          <Labeled label="Task title" htmlFor="task-title">
+                      <Labeled label={t("tasks.taskTitle")} htmlFor="task-title">
             <input
               id="task-title"
               value={form.title}
@@ -592,7 +594,7 @@ export function TasksClient() {
             />
           </Labeled>
 
-          <Labeled label="Details (optional)" htmlFor="task-description">
+                      <Labeled label={t("tasks.detailsOptional")} htmlFor="task-description">
             <textarea
               id="task-description"
               value={form.description}
@@ -604,7 +606,7 @@ export function TasksClient() {
           </Labeled>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Labeled label="Subject" htmlFor="task-subject">
+            <Labeled label={t("tasks.subject")} htmlFor="task-subject">
               <select
                 id="task-subject"
                 value={form.subject_id}
@@ -619,7 +621,7 @@ export function TasksClient() {
                 ))}
               </select>
             </Labeled>
-            <Labeled label="Deadline" htmlFor="task-due">
+            <Labeled label={t("tasks.deadline")} htmlFor="task-due">
               <input
                 id="task-due"
                 type="datetime-local"
@@ -631,7 +633,7 @@ export function TasksClient() {
           </div>
 
           <div>
-            <span className="label">Priority</span>
+            <span className="label">{t("tasks.priority")}</span>
             <div className="grid grid-cols-3 gap-2">
               {(["low", "medium", "high"] as Priority[]).map((priority) => (
                 <button
@@ -661,9 +663,9 @@ export function TasksClient() {
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDelete}
-        title="Delete this task?"
-        message={`“${editing?.title ?? "This task"}” will be permanently removed. This cannot be undone.`}
-        confirmLabel="Delete task"
+        title={t("tasks.deleteTask")}
+        message={`${t("tasks.deleteTaskMsg")} ${editing?.title ?? t("tasks.thisTask")}`}
+        confirmLabel={t("tasks.deleteTask")}
         loading={deleting}
       />
     </div>

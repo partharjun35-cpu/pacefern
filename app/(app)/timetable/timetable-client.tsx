@@ -27,6 +27,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import { CHAPTER_STATUS, SESSION_TYPES, WEEKDAYS } from "@/lib/constants";
 import type { Chapter, NewSessionInput, ScheduleSession, SessionType, Subject } from "@/lib/types";
@@ -80,6 +81,7 @@ function emptyForm(date: string): SessionFormState {
 
 export function TimetableClient() {
   const { toast } = useToast();
+  const t = useT();
   const [sessions, setSessions] = useState<ScheduleSession[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -643,9 +645,9 @@ export function TimetableClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="Smart timetable"
-        title="A study plan that fits your week."
-        description="Generate a balanced plan from your chapters, then edit or reschedule any session. Breaks are added between sessions."
+        eyebrow={t("timetable.eyebrow")}
+        title={t("timetable.title")}
+        description={t("timetable.description")}
         actions={
           <>
             <button
@@ -655,10 +657,10 @@ export function TimetableClient() {
               }}
               className="btn btn-secondary"
             >
-              <WandSparkles className="h-4 w-4 text-accent" /> Auto-plan
+              <WandSparkles className="h-4 w-4 text-accent" /> {t("timetable.autoPlan")}
             </button>
             <button type="button" onClick={() => openNew()} className="btn btn-primary">
-              <Plus className="h-4 w-4" /> Add session
+              <Plus className="h-4 w-4" /> {t("timetable.addSession")}
             </button>
           </>
         }
@@ -676,7 +678,7 @@ export function TimetableClient() {
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button type="button" onClick={() => setAnchor(todayKey())} className="btn btn-secondary btn-sm">
-                  Today
+                  {t("timetable.today")}
                 </button>
                 <button type="button" onClick={() => movePeriod(1)} className="icon-btn h-8 w-8 rounded-lg" aria-label="Next period">
                   <ChevronRight className="h-4 w-4" />
@@ -695,7 +697,7 @@ export function TimetableClient() {
                     )}
                   >
                     {option === "week" ? <CalendarRange className="h-3.5 w-3.5" /> : <CalendarDays className="h-3.5 w-3.5" />}
-                    {option}
+                    {option === "week" ? t("timetable.week") : t("timetable.day")}
                   </button>
                 ))}
               </div>
@@ -753,7 +755,7 @@ export function TimetableClient() {
                       </div>
                       {dayItems.length === 0 ? (
                         <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-line px-2 py-4 text-center">
-                          <span className="text-[10px] font-semibold text-muted/70">Free day</span>
+                          <span className="text-[10px] font-semibold text-muted/70">{t("timetable.freeDay")}</span>
                         </div>
                       ) : (
                         <div className="space-y-2">
@@ -776,17 +778,17 @@ export function TimetableClient() {
                   {anchor === todayKey() && <span className="chip border-accent/25 bg-accent-soft text-accent">Today</span>}
                 </div>
                 <button type="button" onClick={() => openNew(anchor)} className="btn btn-secondary btn-sm">
-                  <Plus className="h-3.5 w-3.5" /> Add to this day
+                  <Plus className="h-3.5 w-3.5" /> {t("timetable.addToThisDay")}
                 </button>
               </div>
               {daySessions.length === 0 ? (
                 <EmptyState
                   icon={CalendarDays}
-                  title="This day is open"
-                  description="Add a focused study block or a revision session. You can reschedule it at any time."
+                  title={t("timetable.dayOpen")}
+                  description={t("timetable.dayOpenDesc")}
                   action={
                     <button type="button" onClick={() => openNew(anchor)} className="btn btn-primary btn-sm">
-                      <Plus className="h-3.5 w-3.5" /> Add session
+                      <Plus className="h-3.5 w-3.5" /> {t("timetable.addSession")}
                     </button>
                   }
                 />
@@ -808,8 +810,8 @@ export function TimetableClient() {
                 <Sparkles className="h-4 w-4" />
               </span>
               <div>
-                <h2 className="text-sm font-bold tracking-tight text-ink">Auto-plan generator</h2>
-                <p className="text-[11px] text-muted">Turn chapters into a balanced week</p>
+                <h2 className="text-sm font-bold tracking-tight text-ink">{t("timetable.autoPlanGenerator")}</h2>
+                <p className="text-[11px] text-muted">{t("timetable.autoPlanDesc")}</p>
               </div>
             </div>
           </div>
@@ -998,7 +1000,7 @@ export function TimetableClient() {
 
             <button type="button" onClick={() => void handleGenerate()} disabled={generating} className="btn btn-primary w-full">
               {generating ? <Loader2 className="spinner h-4 w-4" /> : <WandSparkles className="h-4 w-4" />}
-              {generating ? "Building your plan…" : "Generate timetable"}
+              {generating ? t("timetable.buildingPlan") : t("timetable.generateTimetable")}
             </button>
 
             {lastPlan && (
@@ -1022,8 +1024,8 @@ export function TimetableClient() {
         onClose={() => {
           if (!saving) setModalOpen(false);
         }}
-        title={editing ? "Edit session" : "Add a study session"}
-        description={editing ? "Change the time, length or details, then save." : "Place a focused block on your calendar."}
+        title={editing ? t("timetable.editSession") : t("timetable.addStudySession")}
+        description={editing ? t("timetable.editSessionDesc") : t("timetable.addSessionDesc")}
         closeDisabled={saving}
         footer={
           <>
@@ -1034,15 +1036,15 @@ export function TimetableClient() {
                 disabled={saving}
                 className="btn btn-danger sm:mr-auto"
               >
-                <Trash2 className="h-4 w-4" /> Delete
+                <Trash2 className="h-4 w-4" /> {t("common.delete")}
               </button>
             )}
             <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn btn-secondary">
-              Cancel
+              {t("common.cancel")}
             </button>
             <button type="button" onClick={() => void handleSaveSession()} disabled={saving} className="btn btn-primary">
               {saving ? <Loader2 className="spinner h-4 w-4" /> : editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-              {saving ? "Saving…" : editing ? "Save changes" : "Add session"}
+              {saving ? t("common.saving") : editing ? t("tasks.saveChanges") : t("timetable.addSession")}
             </button>
           </>
         }
@@ -1050,7 +1052,7 @@ export function TimetableClient() {
         {formError && <ErrorBanner message={formError} />}
         <div className="space-y-4">
           <div>
-            <span className="label">Session type</span>
+            <span className="label">{t("timetable.sessionType")}</span>
             <div className="grid grid-cols-3 gap-2">
               {(["study", "revision", "break"] as SessionType[]).map((type) => (
                 <button
@@ -1076,7 +1078,7 @@ export function TimetableClient() {
             </div>
           </div>
 
-          <Labeled label="Title" htmlFor="session-title">
+                      <Labeled label={t("tasks.taskTitle")} htmlFor="session-title">
             <input
               id="session-title"
               value={form.title}
@@ -1089,7 +1091,7 @@ export function TimetableClient() {
 
           {form.session_type !== "break" && (
             <div className="grid gap-4 sm:grid-cols-2">
-              <Labeled label="Subject" htmlFor="session-subject">
+              <Labeled label={t("tasks.subject")} htmlFor="session-subject">
                 <select
                   id="session-subject"
                   value={form.subject_id}
@@ -1106,7 +1108,7 @@ export function TimetableClient() {
                   ))}
                 </select>
               </Labeled>
-              <Labeled label="Chapter" htmlFor="session-chapter">
+              <Labeled label={t("notes.chapter")} htmlFor="session-chapter">
                 <select
                   id="session-chapter"
                   value={form.chapter_id}
@@ -1132,7 +1134,7 @@ export function TimetableClient() {
           )}
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <Labeled label="Date" htmlFor="session-date">
+            <Labeled label={t("exams.examDate")} htmlFor="session-date">
               <input
                 id="session-date"
                 type="date"
@@ -1141,7 +1143,7 @@ export function TimetableClient() {
                 className="input px-3"
               />
             </Labeled>
-            <Labeled label="Start time" htmlFor="session-time">
+            <Labeled label={t("exams.startTime")} htmlFor="session-time">
               <input
                 id="session-time"
                 type="time"
@@ -1150,7 +1152,7 @@ export function TimetableClient() {
                 className="input px-3"
               />
             </Labeled>
-            <Labeled label="Minutes" htmlFor="session-duration">
+            <Labeled label={t("timetable.minutes")} htmlFor="session-duration">
               <input
                 id="session-duration"
                 type="number"
@@ -1178,9 +1180,9 @@ export function TimetableClient() {
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDeleteSession}
-        title="Delete this session?"
-        message={`“${editing?.title ?? "This session"}” will be removed from your timetable. Completed study time from it will also be removed from your progress.`}
-        confirmLabel="Delete session"
+        title={t("timetable.deleteSession")}
+        message={`${t("timetable.deleteSessionMsg")} ${editing?.title ?? t("timetable.thisSession")}`}
+        confirmLabel={t("timetable.deleteSession")}
         loading={deleting}
       />
     </div>

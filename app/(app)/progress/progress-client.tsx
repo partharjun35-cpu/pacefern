@@ -26,6 +26,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { createClient } from "@/lib/supabase/client";
+import { useT } from "@/components/language-provider";
 import { CHAPTER_STATUS } from "@/lib/constants";
 import type { Chapter, Profile, ScheduleSession, Subject } from "@/lib/types";
 import {
@@ -57,6 +58,7 @@ const HEATMAP_LEVELS = [
 ];
 
 export function ProgressClient() {
+  const t = useT();
   const [sessions, setSessions] = useState<ScheduleSession[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -241,12 +243,12 @@ export function ProgressClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="Progress tracker"
-        title="See how far you have come."
-        description="Every number here comes from your completed study sessions and chapters. No estimates, no filler."
+        eyebrow={t("progress.eyebrow")}
+        title={t("progress.title")}
+        description={t("progress.description")}
         actions={
           <Link href="/timetable" className="btn btn-primary">
-            <Plus className="h-4 w-4" /> Plan a session
+            <Plus className="h-4 w-4" /> {t("progress.planSession")}
           </Link>
         }
       />
@@ -259,14 +261,14 @@ export function ProgressClient() {
 
       <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
-          label="Total study time"
+          label={t("progress.totalStudyTime")}
           value={`${formatHours(stats.totalMinutes)}h`}
           hint={`${formatDuration(stats.totalMinutes)} across ${sessions.length} completed session${sessions.length === 1 ? "" : "s"}`}
           icon={Timer}
           tone="violet"
         />
         <StatCard
-          label="Completed chapters"
+          label={t("progress.completedChapters")}
           value={`${stats.completedChapters.length}/${chapters.length}`}
           hint={
             chapters.length > 0
@@ -277,14 +279,14 @@ export function ProgressClient() {
           tone="emerald"
         />
         <StatCard
-          label="Current streak"
+          label={t("progress.currentStreak")}
           value={`${stats.streak} day${stats.streak === 1 ? "" : "s"}`}
           hint={stats.streak > 0 ? "Keep it alive with a session today" : "Complete a session today to start"}
           icon={Flame}
           tone="amber"
         />
         <StatCard
-          label="Daily average"
+          label={t("progress.dailyAverage")}
           value={formatDuration(Math.round(stats.average))}
           hint={`${RANGES[range].label} · goal ${formatDuration(dailyGoal)}/day`}
           icon={TrendingUp}
@@ -299,14 +301,14 @@ export function ProgressClient() {
               <BarChart3 className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[13px] font-bold text-ink">Your charts are ready for their first data point</p>
+              <p className="text-[13px] font-bold text-ink">{t("progress.chartsReady")}</p>
               <p className="mt-0.5 text-[12px] leading-5 text-muted">
-                Complete a study session in your timetable and it will show up here straight away.
+                {t("progress.completeSessionHint")}
               </p>
             </div>
           </div>
           <Link href="/timetable" className="btn btn-secondary btn-sm shrink-0">
-            Open timetable <ArrowUpRight className="h-3.5 w-3.5" />
+            {t("dashboard.openTimetable")} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       )}
@@ -316,7 +318,7 @@ export function ProgressClient() {
         <section className="card animate-enter p-5">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Study time</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("progress.studyTime")}</h2>
               <p className="mt-0.5 text-xs text-muted">{RANGES[range].hint} · completed minutes per day</p>
             </div>
             <div className="flex rounded-xl border border-line bg-panel-2 p-1">
@@ -330,7 +332,7 @@ export function ProgressClient() {
                     range === option ? "bg-panel text-ink shadow-sm" : "text-muted hover:text-ink",
                   )}
                 >
-                  {option === "week" ? "Week" : "Month"}
+                  {option === "week" ? t("timetable.week") : t("progress.month")}
                 </button>
               ))}
             </div>
@@ -345,10 +347,10 @@ export function ProgressClient() {
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              { label: "Time in range", value: formatDuration(stats.rangeMinutes), icon: Clock3 },
-              { label: "Sessions done", value: String(stats.sessionsInRange), icon: CheckCircle2 },
-              { label: "Best day", value: stats.bestMinutes > 0 ? formatDateKey(stats.bestKey, "MMM d") : "—", icon: TrendingUp },
-              { label: "Goal days", value: `${stats.goalDays}/${RANGES[range].days}`, icon: Target },
+              { label: t("progress.timeInRange"), value: formatDuration(stats.rangeMinutes), icon: Clock3 },
+              { label: t("progress.sessionsDone"), value: String(stats.sessionsInRange), icon: CheckCircle2 },
+              { label: t("progress.bestDay"), value: stats.bestMinutes > 0 ? formatDateKey(stats.bestKey, "MMM d") : "—", icon: TrendingUp },
+              { label: t("progress.goalDays"), value: `${stats.goalDays}/${RANGES[range].days}`, icon: Target },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -392,7 +394,7 @@ export function ProgressClient() {
         <section className="card animate-enter overflow-hidden" style={{ animationDelay: "70ms" }}>
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Subject-wise progress</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("progress.subjectWise")}</h2>
               <p className="mt-0.5 text-xs text-muted">Chapters completed and time studied in range</p>
             </div>
             <Link href="/settings" className="icon-btn h-8 w-8 rounded-lg" aria-label="Manage subjects" title="Manage subjects">
@@ -402,11 +404,11 @@ export function ProgressClient() {
           {subjectStats.length === 0 ? (
             <EmptyState
               icon={BookOpenCheck}
-              title="No subjects yet"
-              description="Add your subjects and chapters in Settings. Progress will be grouped by subject here."
+              title={t("progress.noSubjects")}
+              description={t("progress.noSubjectsDesc")}
               action={
                 <Link href="/settings" className="btn btn-secondary btn-sm">
-                  <Plus className="h-3.5 w-3.5" /> Add subjects
+                  <Plus className="h-3.5 w-3.5" /> {t("progress.addSubjects")}
                 </Link>
               }
               className="py-10"
@@ -425,10 +427,10 @@ export function ProgressClient() {
                   <div className="mt-1.5 flex items-center justify-between text-[10px] font-medium text-muted">
                     <span>
                       {item.total === 0
-                        ? "No chapters added"
+                        ? t("progress.noChaptersAdded")
                         : item.inProgress > 0
-                          ? `${item.percent}% · ${item.inProgress} in progress`
-                          : `${item.percent}% complete`}
+                          ? `${item.percent}% · ${item.inProgress} ${t("progress.inProgress")}`
+                          : `${item.percent}% ${t("progress.complete")}`}
                     </span>
                     <span>{formatDuration(item.minutes)} in range</span>
                   </div>
@@ -436,7 +438,7 @@ export function ProgressClient() {
               ))}
               {unassignedMinutes > 0 && (
                 <div className="flex items-center justify-between rounded-xl border border-line bg-panel-2/60 px-3.5 py-2.5 text-[11px] font-semibold text-muted">
-                  <span>Study without a subject</span>
+                  <span>{t("progress.studyWithoutSubject")}</span>
                   <span>{formatDuration(unassignedMinutes)} in range</span>
                 </div>
               )}
@@ -450,7 +452,7 @@ export function ProgressClient() {
         <section className="card animate-enter p-5" style={{ animationDelay: "120ms" }}>
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Study consistency</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("progress.studyConsistency")}</h2>
               <p className="mt-0.5 text-xs text-muted">Last five weeks · darker means more minutes studied</p>
             </div>
             <span className="chip border-line bg-panel-2 text-ink-2">
@@ -502,7 +504,7 @@ export function ProgressClient() {
         <section className="card animate-enter overflow-hidden" style={{ animationDelay: "160ms" }}>
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Recently completed chapters</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("progress.recentlyCompleted")}</h2>
               <p className="mt-0.5 text-xs text-muted">Your latest wins, newest first</p>
             </div>
             <Link href="/settings" className="inline-flex items-center gap-1 text-xs font-bold text-accent transition hover:gap-2">
@@ -512,11 +514,11 @@ export function ProgressClient() {
           {recentCompleted.length === 0 ? (
             <EmptyState
               icon={BookOpenCheck}
-              title="No completed chapters yet"
-              description="When you finish a chapter, mark it as completed in Settings. It will appear here and count toward your subject progress."
+              title={t("progress.noCompletedChapters")}
+              description={t("progress.noCompletedChaptersDesc")}
               action={
                 <Link href="/settings" className="btn btn-secondary btn-sm">
-                  Open subjects <ArrowUpRight className="h-3.5 w-3.5" />
+                  {t("progress.openSubjects")} <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               }
               className="py-10"
@@ -534,7 +536,7 @@ export function ProgressClient() {
                       <p className="truncate text-[13px] font-bold text-ink">{chapter.title}</p>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
                         {subject && <SubjectPill name={subject.name} color={subject.color} />}
-                        <span className={cn("chip px-2 py-0.5 text-[10px]", CHAPTER_STATUS.completed.tone)}>Completed</span>
+                        <span className={cn("chip px-2 py-0.5 text-[10px]", CHAPTER_STATUS.completed.tone)}>{t("tasks.completed")}</span>
                       </div>
                     </div>
                     <span className="shrink-0 text-[11px] font-medium text-muted">
@@ -550,7 +552,7 @@ export function ProgressClient() {
 
       <p className="mt-6 flex items-center justify-center gap-2 text-center text-[11px] font-medium text-muted">
         <Clock3 className="h-3.5 w-3.5" />
-        Only completed study and revision sessions count toward study time. Breaks are excluded.
+        {t("progress.onlyCompletedCount")}
       </p>
     </div>
   );

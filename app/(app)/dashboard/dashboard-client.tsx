@@ -36,6 +36,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import { CHAPTER_STATUS, PRIORITIES, SESSION_TYPES } from "@/lib/constants";
 import type { Exam, Profile, ScheduleSession, Subject, Task } from "@/lib/types";
@@ -68,14 +69,15 @@ interface DashboardData {
 }
 
 const QUICK_ACTIONS = [
-  { href: "/assistant", label: "Ask the AI assistant", hint: "Explain, summarize, quiz", icon: Sparkles, tone: "from-[#7c6cf6] to-[#5b8dff]" },
-  { href: "/timetable?new=1", label: "Plan a study session", hint: "Add or reschedule", icon: CalendarPlus, tone: "from-sky-500 to-cyan-400" },
-  { href: "/tasks?new=1", label: "Add a task", hint: "Homework and deadlines", icon: FilePlus2, tone: "from-emerald-500 to-teal-400" },
-  { href: "/exams?new=1", label: "Add an exam", hint: "Track your syllabus", icon: GraduationCap, tone: "from-amber-500 to-orange-400" },
+  { href: "/assistant", labelKey: "dashboard.askAI", hintKey: "dashboard.quickHint1", icon: Sparkles, tone: "from-[#7c6cf6] to-[#5b8dff]" },
+  { href: "/timetable?new=1", labelKey: "dashboard.planTimetable", hintKey: "dashboard.quickHint2", icon: CalendarPlus, tone: "from-sky-500 to-cyan-400" },
+  { href: "/tasks?new=1", labelKey: "dashboard.addTask", hintKey: "dashboard.quickHint3", icon: FilePlus2, tone: "from-emerald-500 to-teal-400" },
+  { href: "/exams?new=1", labelKey: "dashboard.addExam", hintKey: "dashboard.quickHint4", icon: GraduationCap, tone: "from-amber-500 to-orange-400" },
 ];
 
 export function DashboardClient() {
   const { toast } = useToast();
+  const t = useT();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -263,18 +265,18 @@ export function DashboardClient() {
         title={heading}
         description={
           isFresh
-            ? "Welcome to Studyflow. Set up your subjects and build a study plan that works for you."
+            ? t("dashboard.welcomeFresh")
             : stats.todayMinutes >= stats.dailyGoal
-              ? "You reached your study goal for today. Keep the momentum going."
-              : "Here is your plan for today. Take it one focused session at a time."
+              ? t("dashboard.goalReached")
+              : t("dashboard.planToday")
         }
         actions={
           <>
             <Link href="/assistant" className="btn btn-primary">
-              <Sparkles className="h-4 w-4" /> Ask AI
+              <Sparkles className="h-4 w-4" /> {t("dashboard.askAI")}
             </Link>
             <Link href="/timetable" className="btn btn-secondary">
-              <CalendarRange className="h-4 w-4" /> Plan timetable
+              <CalendarRange className="h-4 w-4" /> {t("dashboard.planTimetable")}
             </Link>
           </>
         }
@@ -291,19 +293,19 @@ export function DashboardClient() {
           <div className="pointer-events-none absolute -right-10 -top-14 h-48 w-48 rounded-full bg-accent/20 blur-3xl" />
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <p className="eyebrow mb-2 text-accent">Set up your study space</p>
+              <p className="eyebrow mb-2 text-accent">{t("dashboard.setupSpace")}</p>
               <h2 className="text-lg font-extrabold tracking-tight text-ink sm:text-xl">
-                Three quick steps and your dashboard comes alive.
+                {t("dashboard.setupSteps")}
               </h2>
               <p className="mt-1.5 text-[13px] leading-6 text-ink-2">
-                Everything here is built from your own data. Nothing is pre-filled or made up.
+                {t("dashboard.setupDesc")}
               </p>
             </div>
             <div className="grid gap-2 sm:grid-cols-3 lg:max-w-2xl">
               {[
-                { step: "1", title: "Add subjects", text: "and their chapters", href: "/settings", cta: "Open settings" },
-                { step: "2", title: "Add a task or exam", text: "with real dates", href: "/tasks?new=1", cta: "Add a task" },
-                { step: "3", title: "Plan your timetable", text: "with breaks included", href: "/timetable?new=1", cta: "Plan sessions" },
+                { step: "1", title: t("dashboard.step1Title"), text: t("dashboard.step1Text"), href: "/settings", cta: t("dashboard.step1Cta") },
+                { step: "2", title: t("dashboard.step2Title"), text: t("dashboard.step2Text"), href: "/tasks?new=1", cta: t("dashboard.step2Cta") },
+                { step: "3", title: t("dashboard.step3Title"), text: t("dashboard.step3Text"), href: "/timetable?new=1", cta: t("dashboard.step3Cta") },
               ].map((item) => (
                 <Link
                   key={item.step}
@@ -327,35 +329,35 @@ export function DashboardClient() {
 
       <div className="stagger grid gap-3 sm:grid-cols-2 xl:grid-cols-4 sm:gap-4">
         <StatCard
-          label="Studied today"
+          label={t("dashboard.studiedToday")}
           value={formatDuration(stats.todayMinutes)}
-          hint={`${stats.dailyPercent}% of your ${formatDuration(stats.dailyGoal)} goal`}
+          hint={`${stats.dailyPercent}% ${t("dashboard.ofDailyGoal")}`}
           icon={Timer}
           tone="violet"
         />
         <StatCard
-          label="Total study hours"
+          label={t("dashboard.totalHours")}
           value={formatHours(stats.totalMinutes)}
-          hint={`${formatDuration(stats.totalMinutes)} from completed sessions`}
+          hint={`${formatDuration(stats.totalMinutes)} ${t("dashboard.total")}`}
           icon={Flame}
           tone="amber"
         />
         <StatCard
-          label="Tasks completed"
+          label={t("dashboard.tasksCompleted")}
           value={stats.tasksCompleted}
-          hint={stats.totalTasks > 0 ? `of ${stats.totalTasks} total tasks` : "No tasks added yet"}
+          hint={stats.totalTasks > 0 ? `${t("dashboard.ofTotalTasks")} ${stats.totalTasks}` : t("dashboard.noTasksAdded")}
           icon={CheckCircle2}
           tone="emerald"
         />
         <StatCard
-          label="Upcoming exams"
+          label={t("dashboard.upcomingExams")}
           value={stats.upcomingExams.length}
           hint={
             stats.nextExam
               ? stats.nextExamDays === 0
-                ? `Today: ${stats.nextExam.title}`
-                : `Next in ${stats.nextExamDays} day${stats.nextExamDays === 1 ? "" : "s"}`
-              : "Nothing scheduled yet"
+                ? `${t("dashboard.todayColon")} ${stats.nextExam.title}`
+                : `${t("dashboard.nextIn")} ${stats.nextExamDays} ${stats.nextExamDays === 1 ? t("dashboard.day") : t("dashboard.days")}`
+              : t("dashboard.nothingScheduled")
           }
           icon={GraduationCap}
           tone="blue"
@@ -367,11 +369,11 @@ export function DashboardClient() {
         <section className="card animate-enter overflow-hidden">
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Today&apos;s study plan</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("dashboard.todayPlan")}</h2>
               <p className="mt-0.5 text-xs text-muted">{formatDateKey(today, "EEEE, MMM d")}</p>
             </div>
             <Link href="/timetable" className="inline-flex items-center gap-1 text-xs font-bold text-accent transition hover:gap-2">
-              Open timetable <ArrowUpRight className="h-3.5 w-3.5" />
+              {t("dashboard.openTimetable")} <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -381,18 +383,18 @@ export function DashboardClient() {
               <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">of daily goal</span>
             </ProgressRing>
             <div className="min-w-0 flex-1 text-center sm:text-left">
-              <p className="eyebrow">Daily study progress</p>
+              <p className="eyebrow">{t("dashboard.dailyProgress")}</p>
               <p className="mt-1.5 text-lg font-extrabold tracking-tight text-ink">
                 {stats.dailyPercent >= 100
-                  ? "Goal reached. Well done."
+                  ? t("dashboard.goalReachedMsg")
                   : stats.todayMinutes > 0
-                    ? `${formatDuration(Math.max(0, stats.dailyGoal - stats.todayMinutes))} left to reach your goal.`
-                    : "Your first focused session is waiting."}
+                    ? `${formatDuration(Math.max(0, stats.dailyGoal - stats.todayMinutes))} ${t("dashboard.minutesLeft")}`
+                    : t("dashboard.firstSessionWaiting")}
               </p>
               <p className="mt-1 text-xs leading-5 text-muted">
                 {stats.studyTodayCount > 0
-                  ? `${stats.completedToday} of ${stats.studyTodayCount} study blocks completed today.`
-                  : "No study blocks scheduled for today yet."}
+                  ? `${stats.completedToday} of ${stats.studyTodayCount} ${t("dashboard.blocksCompleted")}`
+                  : t("dashboard.noBlocksScheduled")}
               </p>
               {stats.studyTodayCount === 0 && (
                 <Link href="/timetable?new=1" className="btn btn-secondary btn-sm mt-3">
@@ -405,11 +407,11 @@ export function DashboardClient() {
           {data.todaySessions.length === 0 ? (
             <EmptyState
               icon={CalendarRange}
-              title="Nothing planned for today"
-              description="Create a focused study block, or let the timetable generator spread your chapters across the week."
+              title={t("dashboard.nothingPlanned")}
+              description={t("dashboard.createSession")}
               action={
                 <Link href="/timetable?new=1" className="btn btn-primary btn-sm">
-                  <Plus className="h-3.5 w-3.5" /> Add a session
+                  <Plus className="h-3.5 w-3.5" /> {t("dashboard.addSession")}
                 </Link>
               }
               className="py-10"
@@ -494,7 +496,7 @@ export function DashboardClient() {
         <div className="flex flex-col gap-4">
           <section className="card animate-enter overflow-hidden" style={{ animationDelay: "70ms" }}>
             <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-              <h2 className="text-sm font-bold tracking-tight text-ink">Upcoming exams</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("dashboard.upcomingExamsTitle")}</h2>
               <Link href="/exams" className="inline-flex items-center gap-1 text-xs font-bold text-accent transition hover:gap-2">
                 View all <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -502,11 +504,11 @@ export function DashboardClient() {
             {stats.upcomingExams.length === 0 ? (
               <EmptyState
                 icon={GraduationCap}
-                title="No exams on the horizon"
-                description="Add an exam date and Studyflow will count down and help you plan revision."
+                title={t("dashboard.noExams")}
+                description={t("dashboard.noExamsDesc")}
                 action={
                   <Link href="/exams?new=1" className="btn btn-secondary btn-sm">
-                    <Plus className="h-3.5 w-3.5" /> Add exam
+                    <Plus className="h-3.5 w-3.5" /> {t("dashboard.addExam")}
                   </Link>
                 }
                 className="py-8"
@@ -553,10 +555,10 @@ export function DashboardClient() {
           <section className="card animate-enter overflow-hidden" style={{ animationDelay: "120ms" }}>
             <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold tracking-tight text-ink">Deadlines</h2>
+                <h2 className="text-sm font-bold tracking-tight text-ink">{t("dashboard.deadlines")}</h2>
                 {stats.overdueTasks.length > 0 && (
                   <span className="chip border-rose-500/25 bg-rose-500/10 text-rose-500">
-                    {stats.overdueTasks.length} overdue
+                    {stats.overdueTasks.length} {t("dashboard.overdue")}
                   </span>
                 )}
               </div>
@@ -567,11 +569,11 @@ export function DashboardClient() {
             {upcomingDeadlines.length === 0 ? (
               <EmptyState
                 icon={ListChecks}
-                title="No pending deadlines"
-                description="You are all caught up. Add homework or assignments when they arrive."
+                title={t("dashboard.noPendingDeadlines")}
+                description={t("dashboard.noPendingDesc")}
                 action={
                   <Link href="/tasks?new=1" className="btn btn-secondary btn-sm">
-                    <Plus className="h-3.5 w-3.5" /> Add task
+                    <Plus className="h-3.5 w-3.5" /> {t("dashboard.addTask")}
                   </Link>
                 }
                 className="py-8"
@@ -627,13 +629,13 @@ export function DashboardClient() {
         <section className="card animate-enter p-5" style={{ animationDelay: "160ms" }}>
           <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Weekly productivity</h2>
-              <p className="mt-0.5 text-xs text-muted">Completed study minutes this week</p>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("dashboard.weeklyProductivity")}</h2>
+              <p className="mt-0.5 text-xs text-muted">{t("dashboard.completedMinutes")}</p>
             </div>
             <div className="flex items-center gap-2">
               <span className="chip border-line bg-panel-2 text-ink-2">
                 <TrendingUp className="h-3 w-3 text-accent" />
-                {formatDuration(weekMinutes)} total
+                {formatDuration(weekMinutes)} {t("dashboard.total")}
               </span>
             </div>
           </div>
@@ -647,7 +649,7 @@ export function DashboardClient() {
 
           <div className="mt-5 rounded-xl border border-line bg-panel-2/60 px-4 py-3">
             <div className="flex items-center justify-between text-[11px] font-semibold text-ink-2">
-              <span>Weekly goal</span>
+              <span>{t("dashboard.weeklyGoal")}</span>
               <span>
                 {formatDuration(weekMinutes)} / {formatDuration(weeklyGoal)}
               </span>
@@ -655,8 +657,8 @@ export function DashboardClient() {
             <ProgressBar value={percent(weekMinutes, weeklyGoal)} className="mt-2" />
             <p className="mt-2 text-[11px] text-muted">
               {weekMinutes >= weeklyGoal
-                ? "Weekly goal reached. Outstanding consistency."
-                : `${formatDuration(Math.max(0, weeklyGoal - weekMinutes))} to go this week.`}
+                ? t("dashboard.goalReachedConsistency")
+                : `${formatDuration(Math.max(0, weeklyGoal - weekMinutes))} ${t("dashboard.minutesToGo")}`}
             </p>
           </div>
         </section>
@@ -665,8 +667,8 @@ export function DashboardClient() {
         <section className="card animate-enter p-5" style={{ animationDelay: "200ms" }}>
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Quick actions</h2>
-              <p className="mt-0.5 text-xs text-muted">Jump straight into your next step</p>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("dashboard.quickActions")}</h2>
+              <p className="mt-0.5 text-xs text-muted">{t("dashboard.jumpNext")}</p>
             </div>
             <span className="icon-tile h-9 w-9 rounded-xl bg-accent-soft text-accent">
               <Target className="h-4 w-4" />
@@ -685,8 +687,8 @@ export function DashboardClient() {
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-ink">{action.label}</p>
-                    <p className="truncate text-[10px] font-medium text-muted">{action.hint}</p>
+                    <p className="truncate text-xs font-bold text-ink">{t(action.labelKey)}</p>
+                    <p className="truncate text-[10px] font-medium text-muted">{t(action.hintKey)}</p>
                   </div>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
                 </Link>
@@ -698,11 +700,11 @@ export function DashboardClient() {
               <NotebookPen className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-ink">Capture a thought</p>
-              <p className="text-[11px] text-muted">Save class notes before they slip away.</p>
+              <p className="text-xs font-bold text-ink">{t("dashboard.captureThought")}</p>
+              <p className="text-[11px] text-muted">{t("dashboard.saveNotes")}</p>
             </div>
             <Link href="/notes?new=1" className="btn btn-secondary btn-sm shrink-0">
-              <Plus className="h-3.5 w-3.5" /> Note
+              <Plus className="h-3.5 w-3.5" /> {t("dashboard.note")}
             </Link>
           </div>
         </section>
@@ -711,7 +713,7 @@ export function DashboardClient() {
       {data.subjects.length > 0 && (
         <p className="mt-6 flex items-center justify-center gap-2 text-center text-[11px] font-medium text-muted">
           <Clock3 className="h-3.5 w-3.5" />
-          Built from your completed sessions and tasks.
+          {t("dashboard.builtFromData")}
         </p>
       )}
     </div>

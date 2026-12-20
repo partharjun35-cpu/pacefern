@@ -21,6 +21,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import type { Resource, Subject } from "@/lib/types";
 import { cn, getErrorMessage } from "@/lib/utils";
@@ -36,6 +37,7 @@ function isValidUrl(value: string): boolean {
 
 export function ResourcesClient() {
   const { toast } = useToast();
+  const t = useT();
   const [resources, setResources] = useState<Resource[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -182,12 +184,12 @@ export function ResourcesClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="Resources"
-        title="Your study apps, in one place."
-        description="Save links to Physics Wallah, your school site, and any other study tool. Open them inside StudyFlow or in a new tab."
+        eyebrow={t("resources.eyebrow")}
+        title={t("resources.title")}
+        description={t("resources.description")}
         actions={
           <button type="button" onClick={openNew} className="btn btn-primary">
-            <Plus className="h-4 w-4" /> Add resource
+            <Plus className="h-4 w-4" /> {t("resources.addResource")}
           </button>
         }
       />
@@ -202,7 +204,7 @@ export function ResourcesClient() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             className="input py-2.5 pl-10 pr-9 text-[13px]"
-            placeholder="Search resources by name, link or subject…"
+            placeholder={t("resources.searchPlaceholder")}
             aria-label="Search resources"
           />
           {search && (
@@ -226,11 +228,11 @@ export function ResourcesClient() {
           {resources.length === 0 ? (
             <EmptyState
               icon={Globe}
-              title="No resources yet"
-              description="Add a link to Physics Wallah, your school portal, or any study site. You can open it inside StudyFlow."
+              title={t("resources.noResources")}
+              description={t("resources.noResourcesDesc")}
               action={
                 <button type="button" onClick={openNew} className="btn btn-primary btn-sm">
-                  <Plus className="h-3.5 w-3.5" /> Add your first resource
+                  <Plus className="h-3.5 w-3.5" /> {t("resources.addFirstResource")}
                 </button>
               }
               className="py-16"
@@ -238,11 +240,11 @@ export function ResourcesClient() {
           ) : (
             <EmptyState
               icon={Search}
-              title="No resources match your search"
-              description="Try a shorter search term."
+              title={t("resources.noMatch")}
+              description={t("resources.noMatchDesc")}
               action={
                 <button type="button" onClick={() => setSearch("")} className="btn btn-secondary btn-sm">
-                  <X className="h-3.5 w-3.5" /> Clear search
+                  <X className="h-3.5 w-3.5" /> {t("common.clear")}
                 </button>
               }
               className="py-16"
@@ -265,7 +267,7 @@ export function ResourcesClient() {
                       {subject ? (
                         <SubjectPill name={subject.name} color={subject.color} className="font-semibold" />
                       ) : (
-                        <span className="text-[11px] font-semibold text-muted">General</span>
+                        <span className="text-[11px] font-semibold text-muted">{t("dashboard.general")}</span>
                       )}
                     </div>
                     <Globe className="h-4 w-4 shrink-0 text-muted" />
@@ -283,7 +285,7 @@ export function ResourcesClient() {
                     onClick={() => setViewing(resource)}
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold text-ink-2 transition hover:bg-panel hover:text-ink"
                   >
-                    <Globe className="h-3.5 w-3.5" /> Open here
+                    <Globe className="h-3.5 w-3.5" /> {t("resources.openHere")}
                   </button>
                   <a
                     href={resource.url}
@@ -320,7 +322,7 @@ export function ResourcesClient() {
           viewing ? (
             <>
               <button type="button" onClick={() => askDelete(viewing)} className="btn btn-danger sm:mr-auto">
-                <Trash2 className="h-4 w-4" /> Delete
+                <Trash2 className="h-4 w-4" /> {t("common.delete")}
               </button>
               <a
                 href={viewing.url}
@@ -328,10 +330,10 @@ export function ResourcesClient() {
                 rel="noopener noreferrer"
                 className="btn btn-secondary"
               >
-                <ExternalLink className="h-4 w-4" /> Open in new tab
+                <ExternalLink className="h-4 w-4" /> {t("resources.openInNewTab")}
               </a>
               <button type="button" onClick={() => setViewing(null)} className="btn btn-primary">
-                Close
+                {t("common.close")}
               </button>
             </>
           ) : undefined
@@ -340,7 +342,7 @@ export function ResourcesClient() {
         {viewing && (
           <div className="space-y-3">
             <p className="text-[11px] leading-5 text-muted">
-              Some sites block embedding and may show a blank box below. If that happens, use "Open in new tab".
+              {t("resources.embedNote")}
             </p>
             <div className="overflow-hidden rounded-xl border border-line bg-panel-2">
               <iframe
@@ -362,25 +364,25 @@ export function ResourcesClient() {
         onClose={() => {
           if (!saving) setModalOpen(false);
         }}
-        title="Add a resource"
-        description="Save a link to a study app or website. You can open it inside StudyFlow."
+        title={t("resources.addResource")}
+        description={t("resources.addResourceDesc")}
         size="md"
         closeDisabled={saving}
         footer={
           <>
             <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn btn-secondary">
-              Cancel
+              {t("common.cancel")}
             </button>
             <button type="button" onClick={() => void handleSave()} disabled={saving} className="btn btn-primary">
               {saving ? <Loader2 className="spinner h-4 w-4" /> : <Plus className="h-4 w-4" />}
-              {saving ? "Saving…" : "Save resource"}
+              {saving ? t("common.saving") : t("resources.saveResource")}
             </button>
           </>
         }
       >
         {formError && <ErrorBanner message={formError} />}
         <div className="space-y-4">
-          <Labeled label="Name" htmlFor="resource-title">
+                      <Labeled label={t("resources.name")} htmlFor="resource-title">
             <input
               id="resource-title"
               value={title}
@@ -390,7 +392,7 @@ export function ResourcesClient() {
               maxLength={120}
             />
           </Labeled>
-          <Labeled label="Link" htmlFor="resource-url">
+                      <Labeled label={t("resources.link")} htmlFor="resource-url">
             <input
               id="resource-url"
               value={url}
@@ -400,14 +402,14 @@ export function ResourcesClient() {
               type="url"
             />
           </Labeled>
-          <Labeled label="Subject (optional)" htmlFor="resource-subject">
+                      <Labeled label={t("resources.subjectOptional")} htmlFor="resource-subject">
             <select
               id="resource-subject"
               value={subjectId}
               onChange={(event) => setSubjectId(event.target.value)}
               className="input"
             >
-              <option value="">General (no subject)</option>
+              <option value="">{t("resources.generalNoSubject")}</option>
               {subjects.map((subject) => (
                 <option key={subject.id} value={subject.id}>
                   {subject.name}
@@ -425,9 +427,9 @@ export function ResourcesClient() {
           setDeleteTarget(null);
         }}
         onConfirm={handleDelete}
-        title="Delete this resource?"
-        message={`“${deleteTarget?.title ?? "This resource"}” will be removed. This cannot be undone.`}
-        confirmLabel="Delete resource"
+        title={t("resources.deleteResource")}
+        message={`${t("resources.deleteResourceMsg")} ${deleteTarget?.title ?? t("resources.thisResource")}`}
+        confirmLabel={t("resources.deleteResource")}
         loading={deleting}
       />
     </div>

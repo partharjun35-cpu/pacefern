@@ -24,6 +24,7 @@ import {
 import { Markdown } from "@/components/ui/markdown";
 import { ErrorBanner, Labeled, PageHeader, SkeletonBlock } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { AI_MODES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 import type { AiMode, AiResponseBody, Chapter, QuizQuestion, Subject } from "@/lib/types";
@@ -61,6 +62,7 @@ interface AnswerState {
 }
 
 function QuizView({ quiz, onRetry }: { quiz: QuizQuestion[]; onRetry: () => void }) {
+  const t = useT();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const answeredCount = Object.keys(answers).length;
   const correctCount = Object.entries(answers).filter(
@@ -72,19 +74,19 @@ function QuizView({ quiz, onRetry }: { quiz: QuizQuestion[]; onRetry: () => void
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-panel-2/70 px-4 py-3">
         <div>
-          <p className="text-[13px] font-bold text-ink">
-            {completed ? `Quiz complete: ${correctCount} of ${quiz.length} correct` : `${answeredCount} of ${quiz.length} answered`}
+                          <p className="text-[13px] font-bold text-ink">
+            {completed ? `${t("assistant.quizComplete")}: ${correctCount} ${t("assistant.of")} ${quiz.length} ${t("assistant.correctWord")}` : `${answeredCount} ${t("assistant.of")} ${quiz.length} ${t("assistant.answered")}`}
           </p>
           <p className="mt-0.5 text-[11px] text-muted">
             {completed
               ? correctCount === quiz.length
-                ? "A perfect score. You are ready for this topic."
-                : "Review the explanations below, then try another quiz."
-              : "Pick one answer per question. You will see feedback straight away."}
+                ? t("assistant.perfectScore")
+                : t("assistant.reviewExplanations")
+              : t("assistant.pickAnswer")}
           </p>
         </div>
-        <button type="button" onClick={onRetry} className="btn btn-secondary btn-sm">
-          <RefreshCw className="h-3.5 w-3.5" /> New quiz
+                        <button type="button" onClick={onRetry} className="btn btn-secondary btn-sm">
+          <RefreshCw className="h-3.5 w-3.5" /> {t("assistant.newQuiz")}
         </button>
       </div>
 
@@ -157,8 +159,8 @@ function QuizView({ quiz, onRetry }: { quiz: QuizQuestion[]; onRetry: () => void
                   <p>
                     <strong className="font-bold text-ink">
                       {chosen === question.correctIndex
-                        ? "Correct. "
-                        : `Not quite. The answer is ${String.fromCharCode(65 + question.correctIndex)}. `}
+                        ? t("assistant.correct")
+                        : `${t("assistant.notQuite")} ${String.fromCharCode(65 + question.correctIndex)}. `}
                     </strong>
                     {question.explanation}
                   </p>
@@ -174,6 +176,7 @@ function QuizView({ quiz, onRetry }: { quiz: QuizQuestion[]; onRetry: () => void
 
 export function AssistantClient() {
   const { toast } = useToast();
+  const t = useT();
   const [mode, setMode] = useState<AiMode>("explain");
   const [subject, setSubject] = useState("");
   const [chapter, setChapter] = useState("");
@@ -377,9 +380,9 @@ export function AssistantClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="AI study assistant"
-        title="Understand it your way."
-        description="Enter a subject and chapter, choose how you want help, and get a real AI response. Save useful answers to Notes."
+        eyebrow={t("assistant.eyebrow")}
+        title={t("assistant.title")}
+        description={t("assistant.description")}
       />
 
       <div className="grid items-start gap-4 lg:grid-cols-[380px_minmax(0,1fr)]">
@@ -390,13 +393,13 @@ export function AssistantClient() {
               <WandSparkles className="h-4 w-4" />
             </span>
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Study brief</h2>
-              <p className="text-[11px] text-muted">Tell the assistant what you need</p>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("assistant.studyBrief")}</h2>
+              <p className="text-[11px] text-muted">{t("assistant.studyBriefHint")}</p>
             </div>
           </div>
 
           <div className="mt-5">
-            <span className="label">How can I help?</span>
+            <span className="label">{t("assistant.howCanIHelp")}</span>
             <div className="grid grid-cols-2 gap-2">
               {AI_MODES.map((item) => {
                 const Icon = MODE_ICONS[item.id];
@@ -428,7 +431,7 @@ export function AssistantClient() {
           </div>
 
           <div className="mt-5 space-y-4">
-            <Labeled label="Subject" htmlFor="ai-subject" hint="Pick a saved subject or type a new one.">
+            <Labeled label={t("tasks.subject")} htmlFor="ai-subject" hint={t("assistant.subjectHint")}>
               <input
                 id="ai-subject"
                 list="ai-subject-options"
@@ -446,7 +449,7 @@ export function AssistantClient() {
               </datalist>
             </Labeled>
 
-            <Labeled label="Chapter or topic" htmlFor="ai-chapter">
+            <Labeled label={t("assistant.chapterOrTopic")} htmlFor="ai-chapter">
               <input
                 id="ai-chapter"
                 list="ai-chapter-options"
@@ -498,7 +501,7 @@ export function AssistantClient() {
             )}
 
             <Labeled
-              label="Extra notes or chapter text (optional)"
+              label={t("assistant.extraNotes")}
               htmlFor="ai-details"
               hint={`${details.length.toLocaleString()} / 6,000 characters`}
             >
@@ -520,16 +523,16 @@ export function AssistantClient() {
             className="btn btn-primary btn-lg mt-5 w-full"
           >
             {loading ? <Loader2 className="spinner h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
-            {loading ? "Thinking…" : activeMode.label}
+            {loading ? t("assistant.thinking") : activeMode.label}
           </button>
 
           <p className="mt-3 text-center text-[11px] leading-5 text-muted">
-            AI answers can be wrong. Check important facts with your course material.
+            {t("assistant.aiCanWrong")}
           </p>
 
           {subjectMatches && (
             <p className="mt-2 text-center text-[11px] font-medium text-emerald-500">
-              Saved subject linked. Answers can be saved to Notes.
+              {t("assistant.savedSubjectLinked")}
             </p>
           )}
         </section>
@@ -543,10 +546,10 @@ export function AssistantClient() {
               </span>
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-bold tracking-tight text-ink">
-                  {answer ? `${AI_MODES.find((m) => m.id === answer.mode)?.label} · ${answer.chapter}` : "Assistant response"}
+                  {answer ? `${AI_MODES.find((m) => m.id === answer.mode)?.label} · ${answer.chapter}` : t("assistant.assistantResponse")}
                 </h2>
                 <p className="truncate text-[11px] text-muted">
-                  {answer ? `${answer.subject}${answer.model ? ` · ${answer.model}` : ""}` : "Your answer will appear here"}
+                  {answer ? `${answer.subject}${answer.model ? ` · ${answer.model}` : ""}` : t("assistant.answerWillAppear")}
                 </p>
               </div>
             </div>
@@ -554,17 +557,17 @@ export function AssistantClient() {
               <div className="flex shrink-0 items-center gap-2">
                 <button type="button" onClick={() => void copyAnswer()} className="btn btn-secondary btn-sm" title="Copy answer">
                   {copied ? <ClipboardCheck className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
+                  <span className="hidden sm:inline">{copied ? t("assistant.copied") : t("assistant.copy")}</span>
                 </button>
                 {savedNoteId ? (
                   <Link href="/notes" className="btn btn-secondary btn-sm">
                     <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    <span className="hidden sm:inline">Open in Notes</span>
+                    <span className="hidden sm:inline">{t("assistant.openInNotes")}</span>
                   </Link>
                 ) : (
                   <button type="button" onClick={() => void saveToNotes()} disabled={savingNote} className="btn btn-secondary btn-sm">
                     {savingNote ? <Loader2 className="spinner h-3.5 w-3.5" /> : <Save className="h-3.5 w-3.5" />}
-                    <span className="hidden sm:inline">{savingNote ? "Saving…" : "Save to Notes"}</span>
+                    <span className="hidden sm:inline">{savingNote ? t("common.saving") : t("assistant.saveToNotes")}</span>
                   </button>
                 )}
               </div>
@@ -606,11 +609,9 @@ export function AssistantClient() {
                     <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-amber-500">
                       <KeyRound className="h-6 w-6" />
                     </div>
-                    <h3 className="text-base font-bold text-ink">Connect your AI provider to start</h3>
+                    <h3 className="text-base font-bold text-ink">{t("assistant.connectAI")}</h3>
                     <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-ink-2">
-                      Studyflow uses a real AI API and never shows pretend answers. Add these server-side variables to{" "}
-                      <code className="rounded bg-panel-2 px-1.5 py-0.5 font-mono text-[11px] text-accent">.env.local</code>,
-                      then restart the dev server.
+                      {t("assistant.aiEnvDesc")}
                     </p>
                     <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-[#0b0d13] p-4 text-left font-mono text-[11px] leading-5 text-slate-200">
 {`AI_API_KEY=your_api_key
@@ -618,14 +619,14 @@ AI_BASE_URL=https://ark.ap-southeast.bytepluses.com/api/v3
 AI_MODEL=dola-seed-2-1-turbo-260628`}
                     </pre>
                     <button type="button" onClick={() => void generate()} className="btn btn-secondary btn-sm mt-4">
-                      <RefreshCw className="h-3.5 w-3.5" /> Try again
+                      <RefreshCw className="h-3.5 w-3.5" /> {t("assistant.tryAgain")}
                     </button>
                   </div>
                 ) : (
                   <div className="mx-auto max-w-xl">
                     <ErrorBanner message={error.message} />
                     <button type="button" onClick={() => void generate()} className="btn btn-secondary btn-sm">
-                      <RefreshCw className="h-3.5 w-3.5" /> Try again
+                      <RefreshCw className="h-3.5 w-3.5" /> {t("assistant.tryAgain")}
                     </button>
                   </div>
                 )}
@@ -650,10 +651,9 @@ AI_MODEL=dola-seed-2-1-turbo-260628`}
                     <Sparkles className="h-7 w-7" strokeWidth={1.8} />
                   </div>
                 </div>
-                <h3 className="text-lg font-extrabold tracking-tight text-ink">Your study partner is ready</h3>
+                                    <h3 className="text-lg font-extrabold tracking-tight text-ink">{t("assistant.studyPartnerReady")}</h3>
                 <p className="mt-2 max-w-md text-[13px] leading-6 text-ink-2">
-                  Choose how you want help on the left, then add the subject and chapter. Need inspiration? Try one of
-                  these.
+                  {t("assistant.chooseHelp")}
                 </p>
                 <div className="mt-6 grid w-full max-w-lg gap-2.5">
                   {QUICK_STARTERS.map((starter) => {
@@ -680,7 +680,7 @@ AI_MODEL=dola-seed-2-1-turbo-260628`}
                   })}
                 </div>
                 <p className="mt-5 text-[11px] text-muted">
-                  Clicking a starter fills the form. You can edit it before asking.
+                  {t("assistant.clickingStarter")}
                 </p>
               </div>
             )}

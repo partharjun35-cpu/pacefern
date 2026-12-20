@@ -30,6 +30,7 @@ import {
   SubjectPill,
 } from "@/components/ui/primitives";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import type { Chapter, Exam, ExamChapter, ScheduleSession, Subject } from "@/lib/types";
 import {
@@ -78,6 +79,7 @@ function emptyExamForm(): ExamFormState {
 
 export function ExamsClient() {
   const { toast } = useToast();
+  const t = useT();
   const [exams, setExams] = useState<Exam[]>([]);
   const [examChapters, setExamChapters] = useState<ExamChapter[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -708,12 +710,12 @@ export function ExamsClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="Exam preparation"
-        title="Walk into every exam ready."
-        description="Add exam dates, tick off syllabus chapters as you cover them and generate a revision plan around your exam calendar."
+        eyebrow={t("exams.eyebrow")}
+        title={t("exams.title")}
+        description={t("exams.description")}
         actions={
           <button type="button" onClick={openNew} className="btn btn-primary">
-            <Plus className="h-4 w-4" /> Add exam
+            <Plus className="h-4 w-4" /> {t("exams.addExam")}
           </button>
         }
       />
@@ -732,7 +734,7 @@ export function ExamsClient() {
                 <span className="text-2xl font-extrabold leading-none">{formatDateKey(nextExam.exam_date, "d")}</span>
               </div>
               <div className="min-w-0">
-                <p className="eyebrow">Next exam</p>
+                <p className="eyebrow">{t("exams.nextExam")}</p>
                 <h2 className="mt-1 truncate text-lg font-extrabold tracking-tight text-ink">{nextExam.title}</h2>
                 <p className="mt-0.5 text-xs font-medium text-muted">
                   {nextExam.subject_id && subjectMap.get(nextExam.subject_id)
@@ -760,14 +762,14 @@ export function ExamsClient() {
               <GraduationCap className="h-6 w-6" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold tracking-tight text-ink">No upcoming exams yet</h2>
+              <h2 className="text-base font-extrabold tracking-tight text-ink">{t("exams.noUpcoming")}</h2>
               <p className="mt-1 text-[13px] leading-6 text-ink-2">
-                Add your exam dates to see countdowns, track syllabus coverage and plan revision.
+                {t("exams.noUpcomingDesc")}
               </p>
             </div>
           </div>
           <button type="button" onClick={openNew} className="btn btn-primary shrink-0">
-            <CalendarPlus className="h-4 w-4" /> Add your first exam
+            <CalendarPlus className="h-4 w-4" /> {t("exams.addFirstExam")}
           </button>
         </section>
       )}
@@ -779,7 +781,7 @@ export function ExamsClient() {
       {past.length > 0 && (
         <div className="mt-8">
           <div className="mb-3 flex items-center gap-2">
-            <h2 className="text-sm font-bold tracking-tight text-ink">Past exams</h2>
+            <h2 className="text-sm font-bold tracking-tight text-ink">{t("exams.pastExams")}</h2>
             <span className="chip border-line bg-panel-2 text-muted">{past.length}</span>
           </div>
           <div className="grid gap-4 lg:grid-cols-2">{past.map((exam) => renderExamCard(exam, true))}</div>
@@ -791,25 +793,25 @@ export function ExamsClient() {
         onClose={() => {
           if (!saving) setModalOpen(false);
         }}
-        title={editing ? "Edit exam" : "Add an exam"}
-        description="Set the date, subject and the chapters that make up the syllabus."
+        title={editing ? t("exams.editExam") : t("exams.addExam")}
+        description={t("exams.modalDesc")}
         size="lg"
         closeDisabled={saving}
         footer={
           <>
             <button type="button" onClick={() => setModalOpen(false)} disabled={saving} className="btn btn-secondary">
-              Cancel
+              {t("common.cancel")}
             </button>
             <button type="button" onClick={() => void handleSave()} disabled={saving} className="btn btn-primary">
               {saving ? <Loader2 className="spinner h-4 w-4" /> : editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-              {saving ? "Saving…" : editing ? "Save changes" : "Add exam"}
+              {saving ? t("common.saving") : editing ? t("tasks.saveChanges") : t("exams.addExam")}
             </button>
           </>
         }
       >
         {formError && <ErrorBanner message={formError} />}
         <div className="space-y-4">
-          <Labeled label="Exam title" htmlFor="exam-title">
+                      <Labeled label={t("exams.examTitle")} htmlFor="exam-title">
             <input
               id="exam-title"
               value={form.title}
@@ -821,7 +823,7 @@ export function ExamsClient() {
           </Labeled>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <Labeled label="Subject" htmlFor="exam-subject">
+            <Labeled label={t("tasks.subject")} htmlFor="exam-subject">
               <select
                 id="exam-subject"
                 value={form.subject_id}
@@ -838,7 +840,7 @@ export function ExamsClient() {
                 ))}
               </select>
             </Labeled>
-            <Labeled label="Exam date" htmlFor="exam-date">
+            <Labeled label={t("exams.examDate")} htmlFor="exam-date">
               <input
                 id="exam-date"
                 type="date"
@@ -847,7 +849,7 @@ export function ExamsClient() {
                 className="input px-3"
               />
             </Labeled>
-            <Labeled label="Start time (optional)" htmlFor="exam-time">
+            <Labeled label={t("exams.startTime")} htmlFor="exam-time">
               <input
                 id="exam-time"
                 type="time"
@@ -860,7 +862,7 @@ export function ExamsClient() {
 
           <div>
             <div className="mb-1.5 flex items-center justify-between gap-3">
-              <span className="label mb-0">Syllabus chapters</span>
+              <span className="label mb-0">{t("exams.syllabusChapters")}</span>
               {formChapters.length > 0 && (
                 <div className="flex items-center gap-3 text-[11px] font-bold">
                   <button
@@ -918,7 +920,7 @@ export function ExamsClient() {
             )}
           </div>
 
-          <Labeled label="Notes (optional)" htmlFor="exam-notes">
+                      <Labeled label={t("exams.notesOptional")} htmlFor="exam-notes">
             <textarea
               id="exam-notes"
               value={form.notes}
@@ -935,9 +937,9 @@ export function ExamsClient() {
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDelete}
-        title="Delete this exam?"
-        message={`“${editing?.title ?? "This exam"}” and its syllabus checklist will be removed. Any auto-generated revision sessions for this exam are also removed from your timetable.`}
-        confirmLabel="Delete exam"
+        title={t("exams.deleteExam")}
+        message={`${t("exams.deleteExamMsg")} ${editing?.title ?? t("exams.thisExam")}`}
+        confirmLabel={t("exams.deleteExam")}
         loading={deleting}
       />
     </div>

@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/primitives";
 import { useTheme } from "@/components/theme-provider";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import { CHAPTER_STATUS, SUBJECT_COLORS } from "@/lib/constants";
 import type { Chapter, ChapterStatus, Profile, Subject, ThemePreference } from "@/lib/types";
@@ -62,6 +63,7 @@ const SECTIONS = [
 export function SettingsClient() {
   const router = useRouter();
   const { toast } = useToast();
+  const t = useT();
   const { setTheme: applyTheme } = useTheme();
 
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -545,9 +547,9 @@ export function SettingsClient() {
   return (
     <div>
       <PageHeader
-        eyebrow="Settings"
-        title="Make Studyflow yours."
-        description="Update your profile, subjects, study goals, theme and reminder preferences. Changes save straight to your account."
+        eyebrow={t("settings.eyebrow")}
+        title={t("settings.title")}
+        description={t("settings.description")}
       />
 
       {error && <ErrorBanner message={error} />}
@@ -559,7 +561,7 @@ export function SettingsClient() {
             href={`#${section.id}`}
             className="whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold text-ink-2 transition hover:bg-panel-2 hover:text-ink"
           >
-            {section.label}
+            {t(`settings.section.${section.id}`)}
           </a>
         ))}
       </nav>
@@ -572,7 +574,7 @@ export function SettingsClient() {
               <User className="h-[18px] w-[18px]" />
             </span>
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Your profile</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.yourProfile")}</h2>
               <p className="mt-0.5 text-xs text-muted">How Studyflow greets you</p>
             </div>
           </div>
@@ -633,7 +635,7 @@ export function SettingsClient() {
               <Target className="h-[18px] w-[18px]" />
             </span>
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Study goals</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.studyGoals")}</h2>
               <p className="mt-0.5 text-xs text-muted">Used for progress rings and goal lines on your charts</p>
             </div>
           </div>
@@ -723,7 +725,7 @@ export function SettingsClient() {
               <BookOpen className="h-[18px] w-[18px]" />
             </span>
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Subjects &amp; chapters</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.subjectsChapters")}</h2>
               <p className="mt-0.5 text-xs text-muted">
                 Used across your timetable, tasks, exams, notes and progress. Mark chapters as you learn them.
               </p>
@@ -1011,7 +1013,7 @@ export function SettingsClient() {
               <Palette className="h-[18px] w-[18px]" />
             </span>
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Appearance</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.appearance")}</h2>
               <p className="mt-0.5 text-xs text-muted">Choose how Studyflow looks. The switch at the top changes it instantly.</p>
             </div>
           </div>
@@ -1046,8 +1048,8 @@ export function SettingsClient() {
                       <Check className="h-4 w-4 text-accent" strokeWidth={2.8} />
                     ) : null}
                   </span>
-                  <span className="mt-3 text-[13px] font-bold text-ink">{option.label}</span>
-                  <span className="mt-1 text-[11px] leading-4 text-muted">{option.description}</span>
+                  <span className="mt-3 text-[13px] font-bold text-ink">{t(`settings.theme.${option.value}`)}</span>
+                  <span className="mt-1 text-[11px] leading-4 text-muted">{t(`settings.theme.${option.value}Desc`)}</span>
                 </button>
               );
             })}
@@ -1061,7 +1063,7 @@ export function SettingsClient() {
               <Bell className="h-[18px] w-[18px]" />
             </span>
             <div>
-              <h2 className="text-sm font-bold tracking-tight text-ink">Notifications</h2>
+              <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.notifications")}</h2>
               <p className="mt-0.5 text-xs text-muted">Choose which reminders matter to you</p>
             </div>
           </div>
@@ -1071,20 +1073,20 @@ export function SettingsClient() {
               {
                 checked: notifyExams,
                 onChange: setNotifyExams,
-                title: "Exam reminders",
-                text: "Countdown and preparation reminders before each exam.",
+                title: t("settings.notifyExams"),
+                text: t("settings.notifyExamsText"),
               },
               {
                 checked: notifySummary,
                 onChange: setNotifySummary,
-                title: "Daily study summary",
-                text: "A short recap of your study time and completed sessions.",
+                title: t("settings.notifySummary"),
+                text: t("settings.notifySummaryText"),
               },
               {
                 checked: notifyOverdue,
                 onChange: setNotifyOverdue,
-                title: "Overdue task alerts",
-                text: "A nudge when a homework or assignment deadline passes.",
+                title: t("settings.notifyOverdue"),
+                text: t("settings.notifyOverdueText"),
               },
             ].map((item) => (
               <div key={item.title} className="flex items-center justify-between gap-4 rounded-xl border border-line bg-panel-2/50 px-4 py-3">
