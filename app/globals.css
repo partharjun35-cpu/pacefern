@@ -355,68 +355,68 @@
     animation-delay: 0.37s;
   }
 
-  .prose-prepzy {
+  .prose-pacefern {
     @apply text-[14px] leading-7 text-ink-2;
   }
-  .prose-prepzy h1 {
+  .prose-pacefern h1 {
     @apply mb-3 mt-1 text-xl font-bold tracking-tight text-ink;
   }
-  .prose-prepzy h2 {
+  .prose-pacefern h2 {
     @apply mb-2 mt-6 text-base font-bold tracking-tight text-ink first:mt-0;
   }
-  .prose-prepzy h3 {
+  .prose-pacefern h3 {
     @apply mb-1.5 mt-4 text-sm font-bold text-ink;
   }
-  .prose-prepzy p {
+  .prose-pacefern p {
     @apply mb-3 last:mb-0;
   }
-  .prose-prepzy ul {
+  .prose-pacefern ul {
     @apply mb-3 space-y-1.5 pl-1;
   }
-  .prose-prepzy ol {
+  .prose-pacefern ol {
     @apply mb-3 list-decimal space-y-1.5 pl-5 marker:font-semibold marker:text-accent;
   }
-  .prose-prepzy li {
+  .prose-pacefern li {
     @apply relative pl-5;
   }
-  .prose-prepzy ul > li::before {
+  .prose-pacefern ul > li::before {
     content: "";
     @apply absolute left-1 top-[0.65rem] h-1.5 w-1.5 rounded-full bg-accent;
   }
-  .prose-prepzy ol > li {
+  .prose-pacefern ol > li {
     @apply pl-1;
   }
-  .prose-prepzy strong {
+  .prose-pacefern strong {
     @apply font-bold text-ink;
   }
-  .prose-prepzy em {
+  .prose-pacefern em {
     @apply italic;
   }
-  .prose-prepzy code {
+  .prose-pacefern code {
     @apply rounded-md border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-[0.85em] text-accent;
   }
-  .prose-prepzy pre {
+  .prose-pacefern pre {
     @apply mb-3 overflow-x-auto rounded-xl border border-line bg-[#0b0d13] p-4 text-[13px] leading-6 text-slate-200;
   }
-  .prose-prepzy pre code {
+  .prose-pacefern pre code {
     @apply border-0 bg-transparent p-0 text-inherit;
   }
-  .prose-prepzy blockquote {
+  .prose-pacefern blockquote {
     @apply mb-3 rounded-r-xl border-l-2 border-[var(--accent)] bg-accent-soft px-4 py-2.5 text-ink-2;
   }
-  .prose-prepzy hr {
+  .prose-pacefern hr {
     @apply my-5 border-line;
   }
-  .prose-prepzy a {
+  .prose-pacefern a {
     @apply font-semibold text-accent underline underline-offset-4;
   }
-  .prose-prepzy table {
+  .prose-pacefern table {
     @apply mb-0 text-ink-2;
   }
-  .prose-prepzy table p {
+  .prose-pacefern table p {
     @apply mb-0;
   }
-  .prose-prepzy th {
+  .prose-pacefern th {
     @apply whitespace-nowrap;
   }
 }

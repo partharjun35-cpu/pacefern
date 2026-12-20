@@ -1,5 +1,5 @@
 -- ============================================================================
--- PREPZY resources table (study-app links / embedded viewer)
+-- PACEFERN resources table (study-app links / embedded viewer)
 -- Run this whole file once in the Supabase SQL Editor.
 -- Safe to run again.
 -- ============================================================================

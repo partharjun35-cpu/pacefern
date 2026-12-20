@@ -1,6 +1,6 @@
-# Prepzy
+# Pacefern
 
-A modern, AI-powered student study planner. Prepzy brings timetables, tasks, exam preparation, notes and progress tracking into one focused workspace, with a real AI study assistant and a Supabase-backed account system.
+A modern, AI-powered student study planner. Pacefern brings timetables, tasks, exam preparation, notes and progress tracking into one focused workspace, with a real AI study assistant and a Supabase-backed account system.
 
 Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Supabase** (Auth + Postgres + Row Level Security), **Lucide** icons and a BytePlus ModelArk AI integration.
 
@@ -159,7 +159,7 @@ Vercel is the recommended host for this Next.js 15 app. Any Node.js host that ca
 
 **Live deployment:** https://studyflow-puce-kappa.vercel.app — production deploys automatically when `master` is pushed, through the Vercel project linked to `partharjun35-cpu/studyflow`.
 
-**Available short domain:** https://prepzy.dev (not registered yet; register it and point it at the Vercel project to use it as the live URL).
+**Available short domain:** https://pacefern.dev (not registered yet; register it and point it at the Vercel project to use it as the live URL).
 
 ### 1. Import the repository
 

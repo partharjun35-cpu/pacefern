@@ -410,7 +410,7 @@ export default async function LandingPage() {
           <Logo />
           <div className="flex flex-col items-center gap-1 sm:items-start">
             <p className="text-xs font-medium text-muted">
-              {t(lang, "footer.tagline")} © {new Date().getFullYear()} Prepzy.
+              {t(lang, "footer.tagline")} © {new Date().getFullYear()} Pacefern.
             </p>
             <p className="text-xs font-medium text-muted">
               {t(lang, "footer.builtBy")}{" "}

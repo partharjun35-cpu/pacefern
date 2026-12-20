@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Prepzy — AI-powered study workspace",
-    short_name: "Prepzy",
+    name: "Pacefern — AI-powered study workspace",
+    short_name: "Pacefern",
     description:
       "Plan your timetable, prepare for exams, track progress and study smarter with an AI study assistant built for students.",
     start_url: "/dashboard",

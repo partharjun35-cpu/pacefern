@@ -85,7 +85,7 @@ Rules:
 };
 
 export function buildMessages(brief: StudyBrief) {
-  const system = `You are Prepzy's study assistant: a patient, accurate tutor for school and university students.
+  const system = `You are Pacefern's study assistant: a patient, accurate tutor for school and university students.
 Follow these rules:
 - Be clear, encouraging and direct. Use short paragraphs, headings and lists.
 - Use Markdown formatting (## headings, bullets, bold, tables) for everything except quiz JSON.

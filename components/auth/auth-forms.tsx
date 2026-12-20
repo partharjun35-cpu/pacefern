@@ -116,7 +116,7 @@ export function LoginForm({ next }: { next?: string }) {
   return (
     <div className="animate-enter">
       <p className="eyebrow mb-2">{t("auth.welcomeBack")}</p>
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">{t("auth.signInTitle")} Prepzy</h2>
+      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">{t("auth.signInTitle")} Pacefern</h2>
       <p className="mt-2 text-sm leading-6 text-ink-2">{t("auth.signInSub")}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
@@ -223,7 +223,7 @@ export function SignupForm({ next }: { next?: string }) {
       if (signUpError) throw signUpError;
 
       if (data.session) {
-        toast("Account created. Welcome to Prepzy.");
+        toast("Account created. Welcome to Pacefern.");
         router.push(destination);
         router.refresh();
         return;

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "prepzy",
+      "name": "pacefern",
       "dependencies": {
         "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
         "@supabase/ssr": "^0.7.0",

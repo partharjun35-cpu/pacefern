@@ -107,7 +107,7 @@ export function SetupNotice() {
       <p className="eyebrow mb-2">Almost there</p>
       <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">Connect your Supabase project</h2>
       <p className="mt-2 text-sm leading-6 text-ink-2">
-        Prepzy stores accounts and study data in your own Supabase project. Three quick steps turn on
+        Pacefern stores accounts and study data in your own Supabase project. Three quick steps turn on
         sign in and the full app.
       </p>
 

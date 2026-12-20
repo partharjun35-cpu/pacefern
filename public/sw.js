@@ -1,4 +1,4 @@
-const CACHE = "prepzy-v1";
+const CACHE = "pacefern-v1";
 const OFFLINE_URL = "/";
 
 self.addEventListener("install", (event) => {

@@ -200,7 +200,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
         if (pathname === item.href || pathname.startsWith(`${item.href}/`)) return item.title;
       }
     }
-    return "Prepzy";
+    return "Pacefern";
   }, [pathname]);
 
   async function handleSignOut() {
