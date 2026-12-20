@@ -159,7 +159,7 @@ Vercel is the recommended host for this Next.js 15 app. Any Node.js host that ca
 
 **Live deployment:** https://prepzy.vercel.app — production deploys automatically when `master` is pushed, through the Vercel project linked to `partharjun35-cpu/prepzy`.
 
-**Short domain:** https://prepzy.app (point this at the Vercel project when the domain is ready).
+**Short domain:** https://prepzy.dev (available; point it at the Vercel project when ready).
 
 ### 1. Import the repository
 
