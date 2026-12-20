@@ -1,0 +1,449 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  BrainCircuit,
+  CalendarRange,
+  ChartNoAxesColumnIncreasing,
+  CheckCircle2,
+  GraduationCap,
+  ListChecks,
+  NotebookPen,
+  Play,
+  Sparkles,
+  Target,
+  Timer,
+} from "lucide-react";
+import { Logo } from "@/components/ui/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+export const dynamic = "force-dynamic";
+
+const FEATURES = [
+  {
+    icon: BrainCircuit,
+    title: "AI study assistant",
+    text: "Explain a tricky topic in simple words, get step-by-step help, summarize a chapter, make revision notes or generate a practice quiz.",
+    tone: "from-violet-500/20 to-violet-500/5 text-violet-500",
+  },
+  {
+    icon: CalendarRange,
+    title: "Smart timetable",
+    text: "Add subjects, chapters and your available hours. Studyflow spreads sessions across the week and slots in breaks.",
+    tone: "from-sky-500/20 to-sky-500/5 text-sky-500",
+  },
+  {
+    icon: ListChecks,
+    title: "Task manager",
+    text: "Capture homework and assignments with deadlines and priorities. Filter by subject or status and spot overdue work fast.",
+    tone: "from-emerald-500/20 to-emerald-500/5 text-emerald-500",
+  },
+  {
+    icon: GraduationCap,
+    title: "Exam preparation",
+    text: "Track every exam with a live countdown, tick off syllabus chapters and generate a revision schedule built around exam dates.",
+    tone: "from-amber-500/20 to-amber-500/5 text-amber-500",
+  },
+  {
+    icon: ChartNoAxesColumnIncreasing,
+    title: "Progress tracker",
+    text: "See real study minutes, completed chapters, subject-wise progress and weekly or monthly trends from your own activity.",
+    tone: "from-fuchsia-500/20 to-fuchsia-500/5 text-fuchsia-500",
+  },
+  {
+    icon: NotebookPen,
+    title: "Organized notes",
+    text: "Write notes by subject and chapter, search them in seconds and save AI summaries straight into your notebook.",
+    tone: "from-cyan-500/20 to-cyan-500/5 text-cyan-500",
+  },
+];
+
+const STEPS = [
+  { number: "01", title: "Add your subjects", text: "List what you are studying and break each subject into chapters." },
+  { number: "02", title: "Plan your week", text: "Create tasks and exams, then let the timetable distribute focused sessions with breaks." },
+  { number: "03", title: "Study and improve", text: "Ask the AI assistant, complete sessions and watch your real progress build." },
+];
+
+export default async function LandingPage() {
+  let user = null;
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = await createClient();
+      const result = await supabase.auth.getUser();
+      user = result.data.user;
+    } catch {
+      user = null;
+    }
+  }
+
+  const primaryHref = user ? "/dashboard" : "/signup";
+  const primaryLabel = user ? "Open dashboard" : "Start planning free";
+
+  return (
+    <div className="relative min-h-screen overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[900px] overflow-hidden">
+        <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[#7c6cf6]/20 blur-[130px]" />
+        <div className="absolute -right-40 top-24 h-[420px] w-[420px] rounded-full bg-[#4f9bff]/15 blur-[120px]" />
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse at 50% 0%, black 10%, transparent 68%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 50% 0%, black 10%, transparent 68%)",
+          }}
+        />
+      </div>
+
+      <header className="relative z-20 mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Logo />
+        <nav className="hidden items-center gap-8 text-[13px] font-semibold text-ink-2 md:flex">
+          <a href="#features" className="transition hover:text-ink">Features</a>
+          <a href="#how-it-works" className="transition hover:text-ink">How it works</a>
+          <a href="#assistant" className="transition hover:text-ink">AI assistant</a>
+        </nav>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          {user ? (
+            <Link href="/dashboard" className="btn btn-primary btn-sm sm:px-4 sm:py-2">
+              Open dashboard <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">
+                Sign in
+              </Link>
+              <Link href="/signup" className="btn btn-primary btn-sm sm:px-4 sm:py-2">
+                Get started
+              </Link>
+            </>
+          )}
+        </div>
+      </header>
+
+      <main className="relative z-10">
+        {/* Hero */}
+        <section className="mx-auto w-full max-w-7xl px-5 pb-10 pt-14 text-center sm:px-8 sm:pt-20">
+          <div className="animate-enter mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3.5 py-1.5 text-[11px] font-bold text-ink-2 backdrop-blur">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[#7c6cf6] to-[#5b9dff] text-white">
+              <Sparkles className="h-2.5 w-2.5" />
+            </span>
+            Your AI-powered study workspace
+            <span className="h-1 w-1 rounded-full bg-muted" />
+            <span className="text-accent">Built for focus</span>
+          </div>
+
+          <h1 className="animate-enter mx-auto mt-6 max-w-4xl text-[40px] font-extrabold leading-[1.06] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[72px]" style={{ animationDelay: "60ms" }}>
+            Study less scattered.
+            <br />
+            <span className="gradient-text">Learn more deeply.</span>
+          </h1>
+          <p className="animate-enter mx-auto mt-6 max-w-2xl text-[15px] leading-7 text-ink-2 sm:text-base" style={{ animationDelay: "120ms" }}>
+            Studyflow brings your timetable, tasks, exams, notes and progress into one calm workspace. Add an AI
+            study partner that explains, quizzes and plans with you.
+          </p>
+          <div className="animate-enter mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "180ms" }}>
+            <Link href={primaryHref} className="btn btn-primary btn-lg w-full sm:w-auto">
+              {primaryLabel} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a href="#features" className="btn btn-secondary btn-lg w-full sm:w-auto">
+              <Play className="h-3.5 w-3.5" /> See what is inside
+            </a>
+          </div>
+          <p className="animate-enter mt-4 text-xs font-medium text-muted" style={{ animationDelay: "220ms" }}>
+            Sign in with email · Private data with row-level security · Bring your own AI key
+          </p>
+
+          {/* Product preview */}
+          <div className="animate-enter relative mx-auto mt-16 max-w-5xl sm:mt-20" style={{ animationDelay: "260ms" }}>
+            <div className="absolute -inset-x-10 -top-10 bottom-0 rounded-[40px] bg-gradient-to-b from-[#7c6cf6]/25 to-transparent blur-3xl" />
+            <div className="relative rounded-[26px] border border-line bg-panel/80 p-2 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:rounded-[30px] sm:p-3">
+              <div className="overflow-hidden rounded-[18px] border border-line bg-canvas text-left sm:rounded-[22px]">
+                <div className="flex items-center gap-2 border-b border-line bg-panel/70 px-4 py-3">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                  <span className="mx-auto rounded-md border border-line bg-panel-2 px-3 py-1 text-[10px] font-semibold text-muted">
+                    studyflow · Product preview
+                  </span>
+                  <span className="w-10" />
+                </div>
+
+                <div className="grid md:grid-cols-[190px_1fr]">
+                  <div className="hidden border-r border-line bg-sidebar/70 p-4 md:block">
+                    <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.18em] text-muted">Workspace</p>
+                    <div className="space-y-1.5">
+                      {[
+                        { label: "Overview", icon: Target, active: true },
+                        { label: "AI Assistant", icon: Sparkles },
+                        { label: "Timetable", icon: CalendarRange },
+                        { label: "Tasks", icon: ListChecks },
+                        { label: "Exams", icon: GraduationCap },
+                        { label: "Progress", icon: ChartNoAxesColumnIncreasing },
+                        { label: "Notes", icon: NotebookPen },
+                      ].map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <div
+                            key={item.label}
+                            className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11px] font-semibold ${
+                              item.active ? "bg-accent-soft text-ink" : "text-muted"
+                            }`}
+                          >
+                            <Icon className={`h-3.5 w-3.5 ${item.active ? "text-accent" : ""}`} />
+                            {item.label}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="p-4 sm:p-6">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">Today&apos;s focus</p>
+                        <h3 className="mt-1 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+                          A clear plan for today.
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-2 rounded-xl border border-line bg-panel-2 px-3 py-2 text-[10px] font-semibold text-ink-2">
+                        <Timer className="h-3.5 w-3.5 text-accent" /> 45 min focus blocks
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                      {[
+                        { icon: Sparkles, label: "AI study help", value: "5 modes" },
+                        { icon: CalendarRange, label: "Smart sessions", value: "Auto-planned" },
+                        { icon: GraduationCap, label: "Exam prep", value: "Countdowns" },
+                      ].map((stat) => {
+                        const Icon = stat.icon;
+                        return (
+                          <div key={stat.label} className="rounded-xl border border-line bg-panel px-3.5 py-3">
+                            <Icon className="h-4 w-4 text-accent" />
+                            <p className="mt-2 text-[13px] font-extrabold text-ink">{stat.value}</p>
+                            <p className="text-[10px] font-medium text-muted">{stat.label}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-3 grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
+                      <div className="rounded-xl border border-line bg-panel p-4">
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-bold text-ink">Today&apos;s schedule</p>
+                          <span className="chip border-violet-500/20 bg-violet-500/10 text-violet-500">3 blocks</span>
+                        </div>
+                        <div className="mt-3 space-y-2">
+                          {[
+                            { time: "16:30", title: "Mechanics · Chapter 4", subject: "Physics", color: "#5b9dff" },
+                            { time: "17:30", title: "Break & stretch", subject: "15 min", color: "#34d399" },
+                            { time: "17:45", title: "Organic reactions", subject: "Chemistry", color: "#fbbf24" },
+                            { time: "18:45", title: "Practice quiz", subject: "AI assistant", color: "#8b7cf6" },
+                          ].map((row) => (
+                            <div key={row.time} className="flex items-center gap-3 rounded-lg border border-line bg-panel-2/60 px-3 py-2">
+                              <span className="w-9 shrink-0 text-[10px] font-bold tabular-nums text-muted">{row.time}</span>
+                              <span className="h-6 w-1 rounded-full" style={{ backgroundColor: row.color }} />
+                              <div className="min-w-0 flex-1">
+                                <p className="truncate text-[11px] font-bold text-ink">{row.title}</p>
+                                <p className="text-[9px] font-medium text-muted">{row.subject}</p>
+                              </div>
+                              <CheckCircle2 className="h-3.5 w-3.5 text-muted/50" />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-3">
+                        <div className="flex-1 rounded-xl border border-line bg-gradient-to-br from-[#7c6cf6]/15 via-panel to-[#5b9dff]/10 p-4">
+                          <div className="flex items-center gap-2">
+                            <span className="icon-tile h-7 w-7 rounded-lg bg-gradient-to-br from-[#7c6cf6] to-[#5b9dff] text-white">
+                              <Sparkles className="h-3.5 w-3.5" />
+                            </span>
+                            <p className="text-xs font-bold text-ink">Explain simply</p>
+                          </div>
+                          <p className="mt-3 text-[11px] font-semibold text-ink">Why does a ball keep rolling?</p>
+                          <p className="mt-1.5 text-[11px] leading-5 text-ink-2">
+                            Imagine a ball on a perfectly smooth floor. Nothing slows it down, so it keeps moving in the
+                            same direction at the same speed…
+                          </p>
+                          <div className="mt-3 flex gap-1.5">
+                            <span className="chip border-line bg-panel/70 text-muted">Step-by-step</span>
+                            <span className="chip border-line bg-panel/70 text-muted">Quiz me</span>
+                          </div>
+                        </div>
+                        <div className="rounded-xl border border-line bg-panel p-4">
+                          <div className="flex items-center justify-between">
+                            <p className="text-xs font-bold text-ink">Exam countdown</p>
+                            <GraduationCap className="h-4 w-4 text-amber-500" />
+                          </div>
+                          <p className="mt-2 text-2xl font-extrabold tracking-tight text-ink">6 days</p>
+                          <p className="text-[10px] font-medium text-muted">Physics · Midterm exam</p>
+                          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-chart-track">
+                            <div className="h-full w-[64%] rounded-full bg-gradient-to-r from-[#7c6cf6] to-[#5b9dff]" />
+                          </div>
+                          <p className="mt-1.5 text-[10px] font-medium text-muted">Syllabus coverage · 64%</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="mx-auto w-full max-w-7xl scroll-mt-10 px-5 py-24 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow mb-3">Everything in one place</p>
+            <h2 className="text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-[42px]">
+              Built for the way students <span className="gradient-text">actually study.</span>
+            </h2>
+            <p className="mt-4 text-[15px] leading-7 text-ink-2">
+              No cluttered dashboards or empty features. Every tool connects to the same schedule, subjects and
+              progress data.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article key={feature.title} className="card card-hover group p-6">
+                  <span className={`icon-tile h-11 w-11 bg-gradient-to-br ${feature.tone}`}>
+                    <Icon className="h-5 w-5" strokeWidth={1.9} />
+                  </span>
+                  <h3 className="mt-5 text-base font-bold tracking-tight text-ink">{feature.title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-ink-2">{feature.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* AI assistant spotlight */}
+        <section id="assistant" className="mx-auto w-full max-w-7xl scroll-mt-10 px-5 py-8 sm:px-8">
+          <div className="relative overflow-hidden rounded-[28px] border border-line bg-panel p-6 sm:p-10 lg:p-14">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#7c6cf6]/25 blur-[90px]" />
+            <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#4f9bff]/20 blur-[90px]" />
+            <div className="relative grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <p className="eyebrow mb-3">AI study assistant</p>
+                <h2 className="text-3xl font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-[40px]">
+                  Stuck on a topic? <span className="gradient-text">Talk it through.</span>
+                </h2>
+                <p className="mt-4 max-w-lg text-[15px] leading-7 text-ink-2">
+                  Enter a subject, a chapter and what you want to understand. Pick a mode and get a focused response:
+                  an explanation, ordered steps, a chapter summary, revision notes or an interactive practice quiz.
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {[
+                    "Answers use real AI, streamed from your configured provider",
+                    "Save any explanation or summary directly to Notes",
+                    "Practice quizzes give instant feedback and explanations",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[13px] font-medium text-ink-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={primaryHref} className="btn btn-primary btn-lg mt-8">
+                  Try the assistant <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="space-y-3">
+                {[
+                  { mode: "Explain", prompt: "Explain Newton's third law with a simple example.", tag: "Simple language" },
+                  { mode: "Summarize", prompt: "Summarize the chapter on cell division.", tag: "Key ideas + definitions" },
+                  { mode: "Quiz", prompt: "Create 5 MCQs on trigonometry identities.", tag: "Instant feedback" },
+                  { mode: "Revision", prompt: "Make revision notes for organic chemistry reactions.", tag: "Exam-ready notes" },
+                ].map((row, index) => (
+                  <div
+                    key={row.mode}
+                    className="flex items-center gap-3 rounded-2xl border border-line bg-panel-2/70 p-3.5 backdrop-blur transition hover:border-line-strong"
+                    style={{ marginLeft: `${index * 14}px` }}
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7c6cf6] to-[#5b9dff] text-white">
+                      <Sparkles className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-accent">{row.mode}</p>
+                      <p className="truncate text-[12px] font-semibold text-ink">{row.prompt}</p>
+                    </div>
+                    <span className="chip hidden border-line bg-panel text-muted sm:inline-flex">{row.tag}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" className="mx-auto w-full max-w-7xl scroll-mt-10 px-5 py-24 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow mb-3">How it works</p>
+            <h2 className="text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-[42px]">
+              From messy to manageable in three steps.
+            </h2>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {STEPS.map((step) => (
+              <div key={step.number} className="relative rounded-2xl border border-line bg-panel/60 p-6">
+                <span className="text-[38px] font-extrabold leading-none tracking-[-0.05em] text-accent/25">
+                  {step.number}
+                </span>
+                <h3 className="mt-4 text-base font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-[13px] leading-6 text-ink-2">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="mx-auto w-full max-w-7xl px-5 pb-24 sm:px-8">
+          <div className="relative overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-[#7c6cf6]/20 via-panel to-[#4f9bff]/15 px-6 py-14 text-center sm:px-10">
+            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7c6cf6]/25 blur-[90px]" />
+            <div className="pointer-events-none absolute bottom-6 right-8 text-accent/30 animate-float">
+              <Sparkles className="h-10 w-10" />
+            </div>
+            <h2 className="relative mx-auto max-w-2xl text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-[42px]">
+              Your next study session starts here.
+            </h2>
+            <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-ink-2">
+              Set up your subjects, plan the week and bring your questions. Studyflow keeps the rest organized.
+            </p>
+            <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href={primaryHref} className="btn btn-primary btn-lg w-full sm:w-auto">
+                {primaryLabel} <ArrowRight className="h-4 w-4" />
+              </Link>
+              {!user && (
+                <Link href="/login" className="btn btn-secondary btn-lg w-full sm:w-auto">
+                  Sign in
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="relative z-10 border-t border-line">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
+          <Logo />
+          <p className="text-xs font-medium text-muted">
+            Plan with purpose. Study with clarity. © {new Date().getFullYear()} Studyflow.
+          </p>
+          <div className="flex items-center gap-5 text-xs font-semibold text-ink-2">
+            <a href="#features" className="transition hover:text-ink">Features</a>
+            <Link href="/login" className="transition hover:text-ink">Sign in</Link>
+            <Link href="/signup" className="transition hover:text-ink">Get started</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
