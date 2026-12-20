@@ -434,9 +434,18 @@ export default async function LandingPage() {
       <footer className="relative z-10 border-t border-line">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
           <Logo />
-          <p className="text-xs font-medium text-muted">
-            Plan with purpose. Study with clarity. © {new Date().getFullYear()} Studyflow.
-          </p>
+          <div className="flex flex-col items-center gap-1 sm:items-start">
+            <p className="text-xs font-medium text-muted">
+              Plan with purpose. Study with clarity. © {new Date().getFullYear()} Studyflow.
+            </p>
+            <p className="text-xs font-medium text-muted">
+              Built by{" "}
+              <span className="font-semibold text-ink">Parth Joshi</span>, founder. Contact:{" "}
+              <a href="mailto:parthjoshiworks@gmail.com" className="font-semibold text-accent underline underline-offset-2">
+                parthjoshiworks@gmail.com
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-5 text-xs font-semibold text-ink-2">
             <a href="#features" className="transition hover:text-ink">Features</a>
             <Link href="/login" className="transition hover:text-ink">Sign in</Link>

@@ -138,8 +138,13 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold tracking-tight text-ink">Contact</h2>
             <p className="mt-2">
-              This is a self-hosted deployment of Studyflow. For privacy questions or requests, contact the operator who
-              gave you access to this site.
+              Studyflow is built and operated by{" "}
+              <strong className="text-ink">Parth Joshi</strong>, founder. For privacy questions or requests, contact him
+              at{" "}
+              <a href="mailto:parthjoshiworks@gmail.com" className="font-semibold text-accent underline underline-offset-2">
+                parthjoshiworks@gmail.com
+              </a>
+              .
             </p>
           </section>
         </div>
