@@ -157,6 +157,8 @@ Set the same environment variables in your hosting provider (for example Vercel)
 
 Vercel is the recommended host for this Next.js 15 app. Any Node.js host that can run `next build` + `next start` also works.
 
+**Live deployment:** https://studyflow-puce-kappa.vercel.app — production deploys automatically when `master` is pushed, through the Vercel project linked to `partharjun35-cpu/studyflow`.
+
 ### 1. Import the repository
 
 1. Push the project to GitHub/GitLab.
