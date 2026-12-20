@@ -74,9 +74,12 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         <div className="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">
           <div className="w-full max-w-[420px]">{children}</div>
         </div>
-        <div className="px-5 py-6 text-center text-[11px] text-muted sm:px-8">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-6 text-center text-[11px] text-muted sm:px-8">
           <Link href="/" className="font-semibold transition hover:text-ink">
             ← Back to home
+          </Link>
+          <Link href="/privacy" className="font-semibold transition hover:text-ink">
+            Privacy policy
           </Link>
         </div>
       </main>

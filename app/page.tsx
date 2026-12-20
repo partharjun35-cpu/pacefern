@@ -441,6 +441,7 @@ export default async function LandingPage() {
             <a href="#features" className="transition hover:text-ink">Features</a>
             <Link href="/login" className="transition hover:text-ink">Sign in</Link>
             <Link href="/signup" className="transition hover:text-ink">Get started</Link>
+            <Link href="/privacy" className="transition hover:text-ink">Privacy</Link>
           </div>
         </div>
       </footer>

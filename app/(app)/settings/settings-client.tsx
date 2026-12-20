@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Bell,
@@ -55,6 +56,7 @@ const SECTIONS = [
   { id: "goals", label: "Study goals" },
   { id: "appearance", label: "Appearance" },
   { id: "notifications", label: "Notifications" },
+  { id: "account", label: "Account" },
 ];
 
 export function SettingsClient() {
@@ -90,6 +92,12 @@ export function SettingsClient() {
   const [notifySummary, setNotifySummary] = useState(true);
   const [notifyOverdue, setNotifyOverdue] = useState(true);
   const [savingNotifications, setSavingNotifications] = useState(false);
+
+  // Account deletion
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   // Subjects
   const [newSubjectName, setNewSubjectName] = useState("");
@@ -490,6 +498,34 @@ export function SettingsClient() {
       toast(getErrorMessage(err, "Could not delete this item."), "error");
     } finally {
       setDeleting(false);
+    }
+  }
+
+  async function handleDeleteAccount() {
+    if (deleteConfirmText.trim().toUpperCase() !== "DELETE") {
+      setDeleteError('Type DELETE to confirm.');
+      return;
+    }
+    setDeleteError(null);
+    setDeletingAccount(true);
+    try {
+      const response = await fetch("/api/account", { method: "DELETE" });
+      const payload = (await response.json().catch(() => null)) as { error?: string; ok?: boolean } | null;
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error ?? "Could not delete your account. Please try again.");
+      }
+      try {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+      } catch {
+        // The account is already deleted; the server cleared the session cookies.
+      }
+      toast("Your account and data were deleted.");
+      router.push("/");
+      router.refresh();
+    } catch (err) {
+      setDeleteError(getErrorMessage(err, "Could not delete your account. Please try again."));
+      setDeletingAccount(false);
     }
   }
 
@@ -1097,6 +1133,101 @@ export function SettingsClient() {
           </div>
         </section>
       </div>
+
+      {/* Account */}
+      <section id="account" className="card animate-enter mt-4 scroll-mt-24 border-rose-500/25 p-5 sm:p-6" style={{ animationDelay: "220ms" }}>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="icon-tile h-10 w-10 rounded-xl bg-rose-500/10 text-rose-500">
+            <Trash2 className="h-[18px] w-[18px]" />
+          </span>
+          <div>
+            <h2 className="text-sm font-bold tracking-tight text-ink">Delete account</h2>
+            <p className="mt-0.5 text-xs text-muted">Permanently remove your account and all of your Studyflow data</p>
+          </div>
+        </div>
+        <p className="text-[13px] leading-6 text-ink-2">
+          This deletes your profile, subjects, chapters, tasks, exams, chapters linked to exams, timetable sessions, notes
+          and your sign-in record. It cannot be undone. {" "}
+          <Link href="/privacy" className="font-semibold text-accent underline underline-offset-2">
+            Privacy policy
+          </Link>
+          .
+        </p>
+        <div className="mt-4 flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              setDeleteConfirmText("");
+              setDeleteError(null);
+              setDeleteOpen(true);
+            }}
+            className="btn border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/15"
+          >
+            <Trash2 className="h-4 w-4" />
+            Delete my account
+          </button>
+        </div>
+      </section>
+
+      {/* Delete account dialog */}
+      {deleteOpen && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+          <button
+            type="button"
+            aria-label="Cancel account deletion"
+            className="animate-fade absolute inset-0 cursor-default bg-black/60 backdrop-blur-sm"
+            onClick={() => !deletingAccount && setDeleteOpen(false)}
+          />
+          <div className="animate-enter relative w-full max-w-md rounded-2xl border border-line bg-panel p-5 shadow-[var(--shadow-pop)] sm:p-6">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="icon-tile h-9 w-9 rounded-xl bg-rose-500/10 text-rose-500">
+                <Trash2 className="h-[18px] w-[18px]" />
+              </span>
+              <h3 id="delete-account-title" className="text-base font-extrabold tracking-tight text-ink">
+                Delete your account?
+              </h3>
+            </div>
+            <p className="text-[13px] leading-6 text-ink-2">
+              This permanently deletes your account and every row you own in Studyflow: profile, subjects, chapters, tasks,
+              exams, exam chapter ticks, timetable sessions and notes. This action cannot be undone.
+            </p>
+            {deleteError && <ErrorBanner message={deleteError} />}
+            <div className="mt-4">
+              <Labeled label='Type DELETE to confirm' htmlFor="delete-account-confirm">
+                <input
+                  id="delete-account-confirm"
+                  value={deleteConfirmText}
+                  onChange={(event) => setDeleteConfirmText(event.target.value)}
+                  className="input"
+                  placeholder="DELETE"
+                  autoComplete="off"
+                  disabled={deletingAccount}
+                />
+              </Labeled>
+            </div>
+            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setDeleteOpen(false)}
+                disabled={deletingAccount}
+                className="btn btn-secondary"
+              >
+                <X className="h-4 w-4" />
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleDeleteAccount()}
+                disabled={deletingAccount || deleteConfirmText.trim().toUpperCase() !== "DELETE"}
+                className="btn border border-transparent bg-rose-500 text-white hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {deletingAccount ? <Loader2 className="spinner h-4 w-4" /> : <Trash2 className="h-4 w-4" />}
+                {deletingAccount ? "Deleting…" : "Delete account forever"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <ConfirmDialog
         open={confirmTarget !== null}

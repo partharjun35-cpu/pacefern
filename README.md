@@ -153,6 +153,69 @@ Set the same environment variables in your hosting provider (for example Vercel)
 
 ---
 
+## Deployment (Vercel)
+
+Vercel is the recommended host for this Next.js 15 app. Any Node.js host that can run `next build` + `next start` also works.
+
+### 1. Import the repository
+
+1. Push the project to GitHub/GitLab.
+2. In [Vercel](https://vercel.com/new), import the repository. Framework preset: **Next.js**. Build command `next build`, output default.
+3. Node.js runtime 20.x or newer is recommended (local dev was verified with Bun 1.4; `bun.lock` is present, so Vercel will use Bun if the Bun version is set in Project Settings → General → Build & Development Settings).
+
+### 2. Environment variables (Vercel → Project → Settings → Environment Variables)
+
+| Variable | Value | Scope |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL | Production, Preview, Development |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon / publishable key | Production, Preview, Development |
+| `NEXT_PUBLIC_APP_URL` | `https://your-domain.com` (no trailing slash) | Production (and your preview domain for Preview) |
+| `AI_API_KEY` | BytePlus ModelArk API key | **Secret** — server only, never `NEXT_PUBLIC_` |
+| `AI_BASE_URL` | `https://ark.ap-southeast.bytepluses.com/api/v3` | Production, Preview, Development |
+| `AI_MODEL` | `dola-seed-2-1-turbo-260628` | Production, Preview, Development |
+
+Do **not** add `SUPABASE_SERVICE_ROLE_KEY` to this project. The app never uses it. Never commit `.env.local`.
+
+### 3. Manual Supabase dashboard settings (do these once)
+
+These cannot be changed from the code and must be set by you in the Supabase dashboard:
+
+1. **SQL Editor** — run the full `supabase/schema.sql`. It creates the tables, RLS policies and the `delete_own_account()` function. If you already ran an older schema, run the whole file again; it is idempotent and adds the new function.
+2. **Authentication → URL Configuration**
+   - **Site URL**: `https://your-domain.com`
+   - **Redirect URLs**: add `https://your-domain.com/auth/callback` and `https://your-domain.com/reset-password` (keep `http://localhost:3000/auth/callback` for local dev).
+   - Wildcard preview URLs are optional: `https://*-your-vercel-team.vercel.app/auth/callback`.
+3. **Authentication → Providers → Email**: keep Email enabled. Turn **Confirm email** ON for production (it is currently OFF in this project's dashboard for local testing). If it stays OFF, anyone can sign up without verifying their email address.
+4. **Authentication → Emails / SMTP**: password reset and confirmation emails use Supabase's built-in email service by default, which has delivery limits. For a real launch, configure **Custom SMTP** (for example Resend, Postmark, SendGrid or Amazon SES) under **Project Settings → Authentication → SMTP Settings**. Until you do, password reset emails may be rate-limited or land in spam.
+5. **Authentication → Rate Limits**: review sign-in, sign-up and email rate limits. The AI route has an in-memory limit of 20 requests per 5 minutes per user; on serverless hosts this is per instance, so keep the Supabase limits conservative.
+6. **Project Settings → API**: confirm **Leaked password protection** is available/enabled under Auth settings if your plan includes it.
+7. **Backups**: open **Database → Backups** and check your project plan's backup/PITR setting, or take a manual backup before launch.
+
+After changing Supabase Auth settings, redeploy or wait a moment; no code change is needed.
+
+### 4. Preview and smoke check
+
+1. `bun run build` and `bun run start` locally, then open `/`, `/login`, `/signup`, `/privacy`, and sign in.
+2. On the Vercel preview: check `/login`, `sign in` with a fresh account, confirm the email link returns to `/auth/callback` and lands on `/dashboard`.
+3. Request a password reset and confirm the email arrives and opens `/reset-password`.
+4. In **Settings → Account**, delete a throwaway test account and confirm you are signed out and can no longer sign in.
+
+---
+
+## Account deletion
+
+Settings → **Account** → **Delete my account**. The browser calls `DELETE /api/account`. The route verifies the session with `supabase.auth.getUser()`, then calls the `delete_own_account()` Postgres function. The function only acts on `auth.uid()` and deletes the user's rows from `notes`, `schedule_sessions`, `exam_chapters`, `exams`, `tasks`, `chapters`, `subjects`, `profiles`, then the `auth.users` row. It requires `delete_own_account()` from `supabase/schema.sql` to be installed in the database (run the SQL file again if the UI shows "Account deletion is not set up in the database yet").
+
+No `service_role` key is used anywhere.
+
+---
+
+## Privacy
+
+`/privacy` is the public privacy policy. It describes only what the code actually collects (account email, profile fields, study content, AI prompt inputs) and the real third parties (Supabase for auth/database, the configured AI provider for assistant requests, the hosting provider). There is no analytics or ad tracking in the code.
+
+---
+
 ## Feature notes and design decisions
 
 - **Dates are local.** Day keys (`YYYY-MM-DD`) use the browser's local calendar, so "today" matches the student's timezone.
@@ -190,3 +253,16 @@ Set the same environment variables in your hosting provider (for example Vercel)
 | `bun run build` | Create a production build |
 | `bun run start` | Serve the production build |
 | `bun run typecheck` | Run the TypeScript compiler with no emit |
+
+---
+
+## Audit notes (December 2026)
+
+- **Auth**: middleware guards all app routes; protected server pages also check `getUser()`; email confirmation and password reset use `/auth/callback` with `sanitizeNextPath`; callback uses only the configured origin for redirects.
+- **Database**: RLS is enabled on all 8 user tables with owner-only policies. Verified by API test: a second user's insert/update of another owner's row returned 403; unauthenticated requests were blocked.
+- **Secrets**: `service_role` is not referenced in `app/`, `components/` or `lib/`. The AI key is read only in `lib/ai-server.ts` on the server.
+- **Browser**: no `dangerouslySetInnerHTML` except the inline theme script in `app/layout.tsx`; Markdown notes render React elements only.
+- **Dependencies**: `bun audit` reported 2 high + 2 moderate PostCSS advisories via `next`'s pinned postcss 8.4.31. Resolved with a `postcss` override in `package.json` to a fixed version (`bun audit` now reports no vulnerabilities).
+- **Headers**: `next.config.ts` sets CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS (HSTS applies on HTTPS; it is ignored over plain HTTP in dev).
+- **Not verified here**: live AI response (no `AI_API_KEY` configured), real SMTP email delivery (no SMTP configured), and true cross-browser/mobile device testing (layout uses responsive Tailwind classes and was only inspected in code; not viewed on physical devices).
+
