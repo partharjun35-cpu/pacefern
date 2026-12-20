@@ -1,6 +1,6 @@
-# Studyflow
+# Prepzy
 
-A modern, AI-powered student study planner. Studyflow brings timetables, tasks, exam preparation, notes and progress tracking into one focused workspace, with a real AI study assistant and a Supabase-backed account system.
+A modern, AI-powered student study planner. Prepzy brings timetables, tasks, exam preparation, notes and progress tracking into one focused workspace, with a real AI study assistant and a Supabase-backed account system.
 
 Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Supabase** (Auth + Postgres + Row Level Security), **Lucide** icons and a BytePlus ModelArk AI integration.
 
@@ -157,7 +157,7 @@ Set the same environment variables in your hosting provider (for example Vercel)
 
 Vercel is the recommended host for this Next.js 15 app. Any Node.js host that can run `next build` + `next start` also works.
 
-**Live deployment:** https://studyflow-puce-kappa.vercel.app — production deploys automatically when `master` is pushed, through the Vercel project linked to `partharjun35-cpu/studyflow`.
+**Live deployment:** https://prepzy-puce-kappa.vercel.app — production deploys automatically when `master` is pushed, through the Vercel project linked to `partharjun35-cpu/prepzy`.
 
 ### 1. Import the repository
 

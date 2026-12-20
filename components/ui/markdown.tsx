@@ -230,5 +230,5 @@ export function Markdown({ content, className = "" }: { content: string; classNa
     );
   }
 
-  return <div className={`prose-studyflow ${className}`}>{blocks.length > 0 ? blocks : null}</div>;
+  return <div className={`prose-prepzy ${className}`}>{blocks.length > 0 ? blocks : null}</div>;
 }

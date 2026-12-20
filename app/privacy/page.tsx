@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How Studyflow collects, uses and deletes your data.",
+  description: "How Prepzy collects, uses and deletes your data.",
 };
 
 const LAST_UPDATED = "December 20, 2026";
@@ -37,7 +37,7 @@ export default async function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold tracking-tight text-ink">Short version</h2>
             <p className="mt-2">
-              Studyflow is a study planner. It stores the account details and study content you enter so the app can work for
+              Prepzy is a study planner. It stores the account details and study content you enter so the app can work for
               you. It does not sell your data, show ads, or use analytics or tracking services. You can delete your account
               and all of your data at any time from Settings.
             </p>
@@ -65,7 +65,7 @@ export default async function PrivacyPage() {
               </li>
             </ul>
             <p className="mt-2">
-              Studyflow does not collect payment information. Notification preferences are stored in your profile; this
+              Prepzy does not collect payment information. Notification preferences are stored in your profile; this
               version does not send email or push notifications.
             </p>
           </section>
@@ -94,17 +94,17 @@ export default async function PrivacyPage() {
               </li>
               <li>
                 <strong className="text-ink">AI provider:</strong> when you use the AI assistant, your subject, chapter or
-                topic and any extra notes are sent from Studyflow&apos;s server to the configured AI provider to generate the
-                answer. The provider is configured by the person who runs this Studyflow deployment (by default a BytePlus
+                topic and any extra notes are sent from Prepzy&apos;s server to the configured AI provider to generate the
+                answer. The provider is configured by the person who runs this Prepzy deployment (by default a BytePlus
                 ModelArk OpenAI-compatible endpoint). Do not type sensitive personal information into the AI assistant.
               </li>
               <li>
-                <strong className="text-ink">Hosting provider:</strong> the server that hosts Studyflow processes requests
+                <strong className="text-ink">Hosting provider:</strong> the server that hosts Prepzy processes requests
                 and may keep standard access logs as part of normal hosting.
               </li>
             </ul>
             <p className="mt-2">
-              Studyflow uses no advertising networks, no third-party analytics and no tracking cookies. The only cookies
+              Prepzy uses no advertising networks, no third-party analytics and no tracking cookies. The only cookies
               used are the session cookies needed to keep you signed in.
             </p>
           </section>
@@ -141,7 +141,7 @@ export default async function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold tracking-tight text-ink">{t(lang, "privacy.contact")}</h2>
             <p className="mt-2">
-              Studyflow is built and operated by{" "}
+              Prepzy is built and operated by{" "}
               <strong className="text-ink">Parth Joshi</strong>, {t(lang, "footer.founder")}. {t(lang, "privacy.contactText")}{" "}
               <a href="mailto:parthjoshiworks@gmail.com" className="font-semibold text-accent underline underline-offset-2">
                 parthjoshiworks@gmail.com

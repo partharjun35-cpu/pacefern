@@ -17,9 +17,9 @@ const VALID_MODES: AiMode[] = ["explain", "steps", "summarize", "revision", "qui
 const RATE_LIMIT_MAX = 20;
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 
-const globalForRateLimit = globalThis as unknown as { __studyflowAiRate?: Map<string, number[]> };
-const rateMap = globalForRateLimit.__studyflowAiRate ?? new Map<string, number[]>();
-globalForRateLimit.__studyflowAiRate = rateMap;
+const globalForRateLimit = globalThis as unknown as { __prepzyAiRate?: Map<string, number[]> };
+const rateMap = globalForRateLimit.__prepzyAiRate ?? new Map<string, number[]>();
+globalForRateLimit.__prepzyAiRate = rateMap;
 
 function checkRateLimit(userId: string): boolean {
   const now = Date.now();

@@ -26,3 +26,6 @@ next-env.d.ts
 
 .vercel
 .env*
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/

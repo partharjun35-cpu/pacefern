@@ -575,7 +575,7 @@ export function SettingsClient() {
             </span>
             <div>
               <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.yourProfile")}</h2>
-              <p className="mt-0.5 text-xs text-muted">How Studyflow greets you</p>
+              <p className="mt-0.5 text-xs text-muted">How Prepzy greets you</p>
             </div>
           </div>
 
@@ -788,7 +788,7 @@ export function SettingsClient() {
           <EmptyState
             icon={GraduationCap}
             title="No subjects yet"
-            description="Add your first subject above, then break it into chapters. Everything else in Studyflow builds on these."
+            description="Add your first subject above, then break it into chapters. Everything else in Prepzy builds on these."
           />
         ) : (
           <div className="space-y-3">
@@ -1014,7 +1014,7 @@ export function SettingsClient() {
             </span>
             <div>
               <h2 className="text-sm font-bold tracking-tight text-ink">{t("settings.appearance")}</h2>
-              <p className="mt-0.5 text-xs text-muted">Choose how Studyflow looks. The switch at the top changes it instantly.</p>
+              <p className="mt-0.5 text-xs text-muted">Choose how Prepzy looks. The switch at the top changes it instantly.</p>
             </div>
           </div>
 
@@ -1119,7 +1119,7 @@ export function SettingsClient() {
           <p className="mt-4 flex items-start gap-2 rounded-xl border border-line bg-panel-2/50 px-3.5 py-3 text-[11px] leading-5 text-muted">
             <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             These preferences are saved to your profile. Email and push delivery are not included in this build, so
-            reminders appear inside Studyflow only.
+            reminders appear inside Prepzy only.
           </p>
 
           <div className="mt-5 flex justify-end">
@@ -1144,7 +1144,7 @@ export function SettingsClient() {
           </span>
           <div>
             <h2 className="text-sm font-bold tracking-tight text-ink">Delete account</h2>
-            <p className="mt-0.5 text-xs text-muted">Permanently remove your account and all of your Studyflow data</p>
+            <p className="mt-0.5 text-xs text-muted">Permanently remove your account and all of your Prepzy data</p>
           </div>
         </div>
         <p className="text-[13px] leading-6 text-ink-2">
@@ -1190,7 +1190,7 @@ export function SettingsClient() {
               </h3>
             </div>
             <p className="text-[13px] leading-6 text-ink-2">
-              This permanently deletes your account and every row you own in Studyflow: profile, subjects, chapters, tasks,
+              This permanently deletes your account and every row you own in Prepzy: profile, subjects, chapters, tasks,
               exams, exam chapter ticks, timetable sessions and notes. This action cannot be undone.
             </p>
             {deleteError && <ErrorBanner message={deleteError} />}

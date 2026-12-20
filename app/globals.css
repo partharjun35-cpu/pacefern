@@ -355,68 +355,68 @@
     animation-delay: 0.37s;
   }
 
-  .prose-studyflow {
+  .prose-prepzy {
     @apply text-[14px] leading-7 text-ink-2;
   }
-  .prose-studyflow h1 {
+  .prose-prepzy h1 {
     @apply mb-3 mt-1 text-xl font-bold tracking-tight text-ink;
   }
-  .prose-studyflow h2 {
+  .prose-prepzy h2 {
     @apply mb-2 mt-6 text-base font-bold tracking-tight text-ink first:mt-0;
   }
-  .prose-studyflow h3 {
+  .prose-prepzy h3 {
     @apply mb-1.5 mt-4 text-sm font-bold text-ink;
   }
-  .prose-studyflow p {
+  .prose-prepzy p {
     @apply mb-3 last:mb-0;
   }
-  .prose-studyflow ul {
+  .prose-prepzy ul {
     @apply mb-3 space-y-1.5 pl-1;
   }
-  .prose-studyflow ol {
+  .prose-prepzy ol {
     @apply mb-3 list-decimal space-y-1.5 pl-5 marker:font-semibold marker:text-accent;
   }
-  .prose-studyflow li {
+  .prose-prepzy li {
     @apply relative pl-5;
   }
-  .prose-studyflow ul > li::before {
+  .prose-prepzy ul > li::before {
     content: "";
     @apply absolute left-1 top-[0.65rem] h-1.5 w-1.5 rounded-full bg-accent;
   }
-  .prose-studyflow ol > li {
+  .prose-prepzy ol > li {
     @apply pl-1;
   }
-  .prose-studyflow strong {
+  .prose-prepzy strong {
     @apply font-bold text-ink;
   }
-  .prose-studyflow em {
+  .prose-prepzy em {
     @apply italic;
   }
-  .prose-studyflow code {
+  .prose-prepzy code {
     @apply rounded-md border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-[0.85em] text-accent;
   }
-  .prose-studyflow pre {
+  .prose-prepzy pre {
     @apply mb-3 overflow-x-auto rounded-xl border border-line bg-[#0b0d13] p-4 text-[13px] leading-6 text-slate-200;
   }
-  .prose-studyflow pre code {
+  .prose-prepzy pre code {
     @apply border-0 bg-transparent p-0 text-inherit;
   }
-  .prose-studyflow blockquote {
+  .prose-prepzy blockquote {
     @apply mb-3 rounded-r-xl border-l-2 border-[var(--accent)] bg-accent-soft px-4 py-2.5 text-ink-2;
   }
-  .prose-studyflow hr {
+  .prose-prepzy hr {
     @apply my-5 border-line;
   }
-  .prose-studyflow a {
+  .prose-prepzy a {
     @apply font-semibold text-accent underline underline-offset-4;
   }
-  .prose-studyflow table {
+  .prose-prepzy table {
     @apply mb-0 text-ink-2;
   }
-  .prose-studyflow table p {
+  .prose-prepzy table p {
     @apply mb-0;
   }
-  .prose-studyflow th {
+  .prose-prepzy th {
     @apply whitespace-nowrap;
   }
 }
