@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CalendarRange, GraduationCap, Sparkles } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { getLang } from "@/lib/i18n-server";
+import { t } from "@/lib/i18n";
 
 const POINTS = [
   { icon: Sparkles, title: "An AI tutor that meets you where you are", text: "Simple explanations, step-by-step help and practice quizzes for any chapter." },
@@ -9,7 +11,8 @@ const POINTS = [
   { icon: GraduationCap, title: "Exam prep without the panic", text: "Track syllabus coverage, see countdowns and build revision sessions." },
 ];
 
-export function AuthShell({ children }: { children: React.ReactNode }) {
+export async function AuthShell({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
     <div className="flex min-h-screen">
       <aside className="relative hidden w-[46%] max-w-[640px] overflow-hidden border-r border-line bg-sidebar lg:flex lg:flex-col">
@@ -31,17 +34,20 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         <div className="relative flex h-full flex-col p-10 xl:p-14">
           <Logo />
           <div className="my-auto py-12">
-            <p className="eyebrow mb-4">Study with intention</p>
+            <p className="eyebrow mb-4">{t(lang, "auth.shell.eyebrow")}</p>
             <h1 className="max-w-md text-[38px] font-extrabold leading-[1.12] tracking-[-0.04em] text-ink xl:text-[44px]">
-              The calm way to <span className="gradient-text">study smarter.</span>
+              {t(lang, "auth.shell.h1a")} <span className="gradient-text">{t(lang, "auth.shell.h1b")}</span>
             </h1>
             <p className="mt-4 max-w-md text-[15px] leading-7 text-ink-2">
-              Studyflow brings your timetable, tasks, exams, notes and progress into one focused
-              workspace, with an AI study partner beside you.
+              {t(lang, "auth.shell.p")}
             </p>
 
             <ul className="mt-10 space-y-5">
-              {POINTS.map((point) => {
+              {[
+                { icon: Sparkles, title: t(lang, "auth.shell.point1.title"), text: t(lang, "auth.shell.point1.text") },
+                { icon: CalendarRange, title: t(lang, "auth.shell.point2.title"), text: t(lang, "auth.shell.point2.text") },
+                { icon: GraduationCap, title: t(lang, "auth.shell.point3.title"), text: t(lang, "auth.shell.point3.text") },
+              ].map((point) => {
                 const Icon = point.icon;
                 return (
                   <li key={point.title} className="flex gap-3.5">
@@ -59,7 +65,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <p className="text-[11px] font-medium text-muted">
-            Built with Next.js, Supabase and your choice of AI model.
+            {t(lang, "auth.shell.footer")}
           </p>
         </div>
       </aside>
@@ -76,10 +82,10 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-6 text-center text-[11px] text-muted sm:px-8">
           <Link href="/" className="font-semibold transition hover:text-ink">
-            ← Back to home
+            {t(lang, "auth.shell.backHome")}
           </Link>
           <Link href="/privacy" className="font-semibold transition hover:text-ink">
-            Privacy policy
+            {t(lang, "auth.shell.privacy")}
           </Link>
         </div>
       </main>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLang } from "@/lib/i18n-server";
+import { t } from "@/lib/i18n";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
@@ -10,7 +12,8 @@ export const metadata: Metadata = {
 
 const LAST_UPDATED = "December 20, 2026";
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const lang = await getLang();
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/75 backdrop-blur-xl">
@@ -27,8 +30,8 @@ export default function PrivacyPage() {
 
       <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 lg:py-14">
         <p className="eyebrow mb-2">Legal</p>
-        <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">Privacy policy</h1>
-        <p className="mt-2 text-sm text-muted">Last updated: {LAST_UPDATED}</p>
+        <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">{t(lang, "privacy.title")}</h1>
+        <p className="mt-2 text-sm text-muted">{t(lang, "privacy.lastUpdated")}: {LAST_UPDATED}</p>
 
         <div className="prose-study mt-8 space-y-8 text-[14px] leading-7 text-ink-2">
           <section>
@@ -136,11 +139,10 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold tracking-tight text-ink">Contact</h2>
+            <h2 className="text-lg font-bold tracking-tight text-ink">{t(lang, "privacy.contact")}</h2>
             <p className="mt-2">
               Studyflow is built and operated by{" "}
-              <strong className="text-ink">Parth Joshi</strong>, founder. For privacy questions or requests, contact him
-              at{" "}
+              <strong className="text-ink">Parth Joshi</strong>, {t(lang, "footer.founder")}. {t(lang, "privacy.contactText")}{" "}
               <a href="mailto:parthjoshiworks@gmail.com" className="font-semibold text-accent underline underline-offset-2">
                 parthjoshiworks@gmail.com
               </a>

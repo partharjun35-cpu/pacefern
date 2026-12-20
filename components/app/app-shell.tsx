@@ -22,31 +22,36 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { hasStoredTheme, useTheme } from "@/components/theme-provider";
 import { useToast } from "@/components/toast-provider";
 import { createClient } from "@/lib/supabase/client";
 import type { Profile } from "@/lib/types";
 import { cn, formatDuration, initials } from "@/lib/utils";
 
-const NAV = [
-  {
-    section: "Workspace",
-    items: [
-      { href: "/dashboard", label: "Overview", icon: LayoutDashboard, title: "Overview" },
-      { href: "/assistant", label: "AI Assistant", icon: Sparkles, title: "AI Study Assistant", badge: "AI" },
-      { href: "/timetable", label: "Timetable", icon: CalendarRange, title: "Smart Timetable" },
-      { href: "/tasks", label: "Tasks", icon: ListChecks, title: "Task Manager" },
-      { href: "/exams", label: "Exams", icon: GraduationCap, title: "Exam Preparation" },
-      { href: "/progress", label: "Progress", icon: ChartNoAxesColumnIncreasing, title: "Progress Tracker" },
-      { href: "/notes", label: "Notes", icon: NotebookPen, title: "Notes" },
-      { href: "/resources", label: "Resources", icon: Globe, title: "Study Apps & Resources" },
-    ],
-  },
-  {
-    section: "Account",
-    items: [{ href: "/settings", label: "Settings", icon: Settings, title: "Settings" }],
-  },
-];
+import { useT } from "@/components/language-provider";
+
+function makeNav(t: (k: string) => string) {
+  return [
+    {
+      section: t("nav.workspace"),
+      items: [
+        { href: "/dashboard", label: t("nav.overview"), icon: LayoutDashboard, title: t("nav.overview") },
+        { href: "/assistant", label: t("nav.aiAssistant"), icon: Sparkles, title: t("nav.aiAssistant"), badge: "AI" },
+        { href: "/timetable", label: t("nav.timetable"), icon: CalendarRange, title: t("nav.timetable") },
+        { href: "/tasks", label: t("nav.tasks"), icon: ListChecks, title: t("nav.tasks") },
+        { href: "/exams", label: t("nav.exams"), icon: GraduationCap, title: t("nav.exams") },
+        { href: "/progress", label: t("nav.progress"), icon: ChartNoAxesColumnIncreasing, title: t("nav.progress") },
+        { href: "/notes", label: t("nav.notes"), icon: NotebookPen, title: t("nav.notes") },
+        { href: "/resources", label: t("nav.resources"), icon: Globe, title: t("nav.resources") },
+      ],
+    },
+    {
+      section: t("nav.account"),
+      items: [{ href: "/settings", label: t("nav.settings"), icon: Settings, title: t("nav.settings") }],
+    },
+  ];
+}
 
 function SidebarContent({
   profile,
@@ -60,6 +65,8 @@ function SidebarContent({
   signingOut: boolean;
 }) {
   const pathname = usePathname();
+  const t = useT();
+  const NAV = makeNav(t);
   const name = profile.full_name || profile.email.split("@")[0] || "Student";
 
   return (
@@ -167,6 +174,8 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
   const router = useRouter();
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
+  const t = useT();
+  const NAV = useMemo(() => makeNav(t), [t]);
 
   useEffect(() => {
     if (!hasStoredTheme()) setTheme(profile.theme);
@@ -267,6 +276,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
               <Sparkles className="h-3.5 w-3.5 text-accent" />
               Ask AI
             </Link>
+            <LanguageSwitcher />
             <ThemeToggle />
             <Link
               href="/settings"

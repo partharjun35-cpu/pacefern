@@ -15,6 +15,7 @@ import {
   User,
 } from "lucide-react";
 import { useToast } from "@/components/toast-provider";
+import { useT } from "@/components/language-provider";
 import { createClient } from "@/lib/supabase/client";
 import { getErrorMessage, sanitizeNextPath } from "@/lib/utils";
 
@@ -88,6 +89,7 @@ function FormError({ message }: { message: string | null }) {
 export function LoginForm({ next }: { next?: string }) {
   const router = useRouter();
   const { toast } = useToast();
+  const t = useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -113,15 +115,15 @@ export function LoginForm({ next }: { next?: string }) {
 
   return (
     <div className="animate-enter">
-      <p className="eyebrow mb-2">Welcome back</p>
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">Sign in to Studyflow</h2>
-      <p className="mt-2 text-sm leading-6 text-ink-2">Pick up where you left off. Your plan is waiting.</p>
+      <p className="eyebrow mb-2">{t("auth.welcomeBack")}</p>
+      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">{t("auth.signInTitle")} Studyflow</h2>
+      <p className="mt-2 text-sm leading-6 text-ink-2">{t("auth.signInSub")}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
         <FormError message={error} />
         <div>
           <label htmlFor="login-email" className="label">
-            Email address
+            {t("auth.email")}
           </label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -140,10 +142,10 @@ export function LoginForm({ next }: { next?: string }) {
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <label htmlFor="login-password" className="label mb-0">
-              Password
+              {t("auth.password")}
             </label>
             <Link href="/forgot-password" className="text-xs font-semibold text-accent transition hover:opacity-80">
-              Forgot password?
+              {t("auth.forgotPassword")}
             </Link>
           </div>
           <PasswordInput id="login-password" value={password} onChange={setPassword} placeholder="Your password" />
@@ -151,18 +153,18 @@ export function LoginForm({ next }: { next?: string }) {
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg mt-2 w-full">
           {loading ? <Loader2 className="spinner h-4 w-4" /> : null}
-          {loading ? "Signing in…" : "Sign in"}
+          {loading ? t("auth.signingIn") : t("common.signIn")}
           {!loading && <ArrowRight className="h-4 w-4" />}
         </button>
       </form>
 
       <p className="mt-6 text-center text-[13px] text-ink-2">
-        New to Studyflow?{" "}
+        {t("auth.noAccount")}{" "}
         <Link
           href={next ? `/signup?next=${encodeURIComponent(destination)}` : "/signup"}
           className="font-bold text-accent transition hover:opacity-80"
         >
-          Create an account
+          {t("common.signUp")}
         </Link>
       </p>
     </div>
@@ -172,6 +174,7 @@ export function LoginForm({ next }: { next?: string }) {
 export function SignupForm({ next }: { next?: string }) {
   const router = useRouter();
   const { toast } = useToast();
+  const t = useT();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -261,23 +264,21 @@ export function SignupForm({ next }: { next?: string }) {
         <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-500">
           <MailCheck className="h-6 w-6" />
         </div>
-        <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">Check your inbox</h2>
+        <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">{t("auth.checkInbox")}</h2>
         <p className="mt-2 text-sm leading-6 text-ink-2">
-          We sent a confirmation link to <strong className="font-bold text-ink">{sentEmail}</strong>. Open it to
-          activate your account, then sign in.
+          {t("auth.confirmationSent")} <strong className="font-bold text-ink">{sentEmail}</strong>. {t("auth.activateThenSignIn")}
         </p>
         <div className="mt-6 space-y-2.5">
           <Link href="/login" className="btn btn-primary w-full">
-            Go to sign in
+            {t("auth.goToSignIn")}
           </Link>
           <button type="button" onClick={handleResend} disabled={resending} className="btn btn-secondary w-full">
             {resending && <Loader2 className="spinner h-4 w-4" />}
-            {resending ? "Sending…" : "Resend confirmation email"}
+            {resending ? t("auth.sending") : t("auth.resendConfirmation")}
           </button>
         </div>
         <p className="mt-5 text-xs leading-5 text-muted">
-          No email after a minute? Check the spam folder, or confirm that your Supabase project has email sign-ups
-          enabled.
+          {t("auth.noEmailHint")}
         </p>
       </div>
     );
@@ -285,15 +286,15 @@ export function SignupForm({ next }: { next?: string }) {
 
   return (
     <div className="animate-enter">
-      <p className="eyebrow mb-2">Get started</p>
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">Create your study space</h2>
-      <p className="mt-2 text-sm leading-6 text-ink-2">Free to set up. Your notes and schedule stay private to you.</p>
+      <p className="eyebrow mb-2">{t("auth.getStarted")}</p>
+      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">{t("auth.createSpace")}</h2>
+      <p className="mt-2 text-sm leading-6 text-ink-2">{t("auth.signupSub")}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
         <FormError message={error} />
         <div>
           <label htmlFor="signup-name" className="label">
-            Full name
+            {t("auth.fullName")}
           </label>
           <div className="relative">
             <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -311,7 +312,7 @@ export function SignupForm({ next }: { next?: string }) {
         </div>
         <div>
           <label htmlFor="signup-email" className="label">
-            Email address
+            {t("auth.email")}
           </label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -329,7 +330,7 @@ export function SignupForm({ next }: { next?: string }) {
         </div>
         <div>
           <label htmlFor="signup-password" className="label">
-            Password
+            {t("auth.password")}
           </label>
           <PasswordInput
             id="signup-password"
@@ -364,7 +365,7 @@ export function SignupForm({ next }: { next?: string }) {
         </div>
         <div>
           <label htmlFor="signup-confirm" className="label">
-            Confirm password
+            {t("auth.confirmPassword")}
           </label>
           <PasswordInput
             id="signup-confirm"
@@ -377,18 +378,18 @@ export function SignupForm({ next }: { next?: string }) {
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg mt-2 w-full">
           {loading ? <Loader2 className="spinner h-4 w-4" /> : null}
-          {loading ? "Creating account…" : "Create account"}
+          {loading ? t("auth.creating") : t("common.signUp")}
           {!loading && <ArrowRight className="h-4 w-4" />}
         </button>
       </form>
 
       <p className="mt-6 text-center text-[13px] text-ink-2">
-        Already have an account?{" "}
+        {t("auth.hasAccount")}{" "}
         <Link
           href={next ? `/login?next=${encodeURIComponent(destination)}` : "/login"}
           className="font-bold text-accent transition hover:opacity-80"
         >
-          Sign in
+          {t("common.signIn")}
         </Link>
       </p>
     </div>
@@ -396,6 +397,7 @@ export function SignupForm({ next }: { next?: string }) {
 }
 
 export function ForgotPasswordForm() {
+  const t = useT();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -425,13 +427,12 @@ export function ForgotPasswordForm() {
         <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-500">
           <MailCheck className="h-6 w-6" />
         </div>
-        <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">Check your email</h2>
+        <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">{t("auth.checkEmail")}</h2>
         <p className="mt-2 text-sm leading-6 text-ink-2">
-          If an account exists for <strong className="font-bold text-ink">{email}</strong>, a password reset link is on
-          its way.
+          {t("auth.resetLinkSent")} <strong className="font-bold text-ink">{email}</strong> {t("auth.resetLinkOnWay")}
         </p>
         <Link href="/login" className="btn btn-primary mt-6 w-full">
-          Back to sign in
+          {t("auth.backToSignIn")}
         </Link>
       </div>
     );
@@ -439,17 +440,17 @@ export function ForgotPasswordForm() {
 
   return (
     <div className="animate-enter">
-      <p className="eyebrow mb-2">Password help</p>
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">Reset your password</h2>
+      <p className="eyebrow mb-2">{t("auth.passwordHelp")}</p>
+      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">{t("auth.resetPassword")}</h2>
       <p className="mt-2 text-sm leading-6 text-ink-2">
-        Enter your account email and we will send you a secure link to choose a new password.
+        {t("auth.resetPasswordSub")}
       </p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-4">
         <FormError message={error} />
         <div>
           <label htmlFor="forgot-email" className="label">
-            Email address
+            {t("auth.email")}
           </label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
@@ -467,14 +468,14 @@ export function ForgotPasswordForm() {
         </div>
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full">
           {loading && <Loader2 className="spinner h-4 w-4" />}
-          {loading ? "Sending…" : "Send reset link"}
+          {loading ? t("auth.sending") : t("auth.sendResetLink")}
         </button>
       </form>
 
       <p className="mt-6 text-center text-[13px] text-ink-2">
-        Remembered it?{" "}
+        {t("auth.rememberedIt")}{" "}
         <Link href="/login" className="font-bold text-accent transition hover:opacity-80">
-          Back to sign in
+          {t("auth.backToSignIn")}
         </Link>
       </p>
     </div>
@@ -484,6 +485,7 @@ export function ForgotPasswordForm() {
 export function ResetPasswordForm() {
   const router = useRouter();
   const { toast } = useToast();
+  const t = useT();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -528,23 +530,23 @@ export function ResetPasswordForm() {
         <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-500">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">Password updated</h2>
-        <p className="mt-2 text-sm leading-6 text-ink-2">Opening your dashboard…</p>
+        <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink">{t("auth.passwordUpdated")}</h2>
+        <p className="mt-2 text-sm leading-6 text-ink-2">{t("auth.openingDashboard")}</p>
       </div>
     );
   }
 
   return (
     <div className="animate-enter">
-      <p className="eyebrow mb-2">Almost done</p>
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">Choose a new password</h2>
-      <p className="mt-2 text-sm leading-6 text-ink-2">Use at least 8 characters. You will stay signed in after saving.</p>
+      <p className="eyebrow mb-2">{t("auth.almostDone")}</p>
+      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-[28px]">{t("auth.chooseNewPassword")}</h2>
+      <p className="mt-2 text-sm leading-6 text-ink-2">{t("auth.chooseNewPasswordSub")}</p>
 
       <form onSubmit={handleSubmit} className="mt-7 space-y-4">
         <FormError message={error} />
         <div>
           <label htmlFor="reset-password" className="label">
-            New password
+            {t("auth.newPassword")}
           </label>
           <PasswordInput
             id="reset-password"
@@ -556,7 +558,7 @@ export function ResetPasswordForm() {
         </div>
         <div>
           <label htmlFor="reset-confirm" className="label">
-            Confirm new password
+            {t("auth.confirmNewPassword")}
           </label>
           <PasswordInput
             id="reset-confirm"
@@ -568,14 +570,14 @@ export function ResetPasswordForm() {
         </div>
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full">
           {loading && <Loader2 className="spinner h-4 w-4" />}
-          {loading ? "Updating…" : "Update password"}
+          {loading ? t("auth.updating") : t("auth.updatePassword")}
         </button>
       </form>
 
       <p className="mt-6 text-center text-[13px] text-ink-2">
-        Link expired?{" "}
+        {t("auth.linkExpired")}{" "}
         <Link href="/forgot-password" className="font-bold text-accent transition hover:opacity-80">
-          Request a new one
+          {t("auth.requestNewOne")}
         </Link>
       </p>
     </div>

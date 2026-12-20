@@ -17,52 +17,24 @@ import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { getLang } from "@/lib/i18n-server";
+import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
 const FEATURES = [
-  {
-    icon: BrainCircuit,
-    title: "AI study assistant",
-    text: "Explain a tricky topic in simple words, get step-by-step help, summarize a chapter, make revision notes or generate a practice quiz.",
-    tone: "from-violet-500/20 to-violet-500/5 text-violet-500",
-  },
-  {
-    icon: CalendarRange,
-    title: "Smart timetable",
-    text: "Add subjects, chapters and your available hours. Studyflow spreads sessions across the week and slots in breaks.",
-    tone: "from-sky-500/20 to-sky-500/5 text-sky-500",
-  },
-  {
-    icon: ListChecks,
-    title: "Task manager",
-    text: "Capture homework and assignments with deadlines and priorities. Filter by subject or status and spot overdue work fast.",
-    tone: "from-emerald-500/20 to-emerald-500/5 text-emerald-500",
-  },
-  {
-    icon: GraduationCap,
-    title: "Exam preparation",
-    text: "Track every exam with a live countdown, tick off syllabus chapters and generate a revision schedule built around exam dates.",
-    tone: "from-amber-500/20 to-amber-500/5 text-amber-500",
-  },
-  {
-    icon: ChartNoAxesColumnIncreasing,
-    title: "Progress tracker",
-    text: "See real study minutes, completed chapters, subject-wise progress and weekly or monthly trends from your own activity.",
-    tone: "from-fuchsia-500/20 to-fuchsia-500/5 text-fuchsia-500",
-  },
-  {
-    icon: NotebookPen,
-    title: "Organized notes",
-    text: "Write notes by subject and chapter, search them in seconds and save AI summaries straight into your notebook.",
-    tone: "from-cyan-500/20 to-cyan-500/5 text-cyan-500",
-  },
+  { icon: BrainCircuit, titleKey: "landing.feature.ai.title", textKey: "landing.feature.ai.text", tone: "from-violet-500/20 to-violet-500/5 text-violet-500" },
+  { icon: CalendarRange, titleKey: "landing.feature.timetable.title", textKey: "landing.feature.timetable.text", tone: "from-sky-500/20 to-sky-500/5 text-sky-500" },
+  { icon: ListChecks, titleKey: "landing.feature.tasks.title", textKey: "landing.feature.tasks.text", tone: "from-emerald-500/20 to-emerald-500/5 text-emerald-500" },
+  { icon: GraduationCap, titleKey: "landing.feature.exams.title", textKey: "landing.feature.exams.text", tone: "from-amber-500/20 to-amber-500/5 text-amber-500" },
+  { icon: ChartNoAxesColumnIncreasing, titleKey: "landing.feature.progress.title", textKey: "landing.feature.progress.text", tone: "from-fuchsia-500/20 to-fuchsia-500/5 text-fuchsia-500" },
+  { icon: NotebookPen, titleKey: "landing.feature.notes.title", textKey: "landing.feature.notes.text", tone: "from-cyan-500/20 to-cyan-500/5 text-cyan-500" },
 ];
 
 const STEPS = [
-  { number: "01", title: "Add your subjects", text: "List what you are studying and break each subject into chapters." },
-  { number: "02", title: "Plan your week", text: "Create tasks and exams, then let the timetable distribute focused sessions with breaks." },
-  { number: "03", title: "Study and improve", text: "Ask the AI assistant, complete sessions and watch your real progress build." },
+  { number: "01", titleKey: "landing.step.01.title", textKey: "landing.step.01.text" },
+  { number: "02", titleKey: "landing.step.02.title", textKey: "landing.step.02.text" },
+  { number: "03", titleKey: "landing.step.03.title", textKey: "landing.step.03.text" },
 ];
 
 export default async function LandingPage() {
@@ -77,8 +49,9 @@ export default async function LandingPage() {
     }
   }
 
+  const lang = await getLang();
   const primaryHref = user ? "/dashboard" : "/signup";
-  const primaryLabel = user ? "Open dashboard" : "Start planning free";
+  const primaryLabel = user ? t(lang, "landing.cta.openDashboard") : t(lang, "landing.cta.startFree");
 
   return (
     <div className="relative min-h-screen overflow-hidden">
@@ -100,9 +73,9 @@ export default async function LandingPage() {
       <header className="relative z-20 mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
         <Logo />
         <nav className="hidden items-center gap-8 text-[13px] font-semibold text-ink-2 md:flex">
-          <a href="#features" className="transition hover:text-ink">Features</a>
-          <a href="#how-it-works" className="transition hover:text-ink">How it works</a>
-          <a href="#assistant" className="transition hover:text-ink">AI assistant</a>
+          <a href="#features" className="transition hover:text-ink">{t(lang, "landing.nav.features")}</a>
+          <a href="#how-it-works" className="transition hover:text-ink">{t(lang, "landing.nav.howItWorks")}</a>
+          <a href="#assistant" className="transition hover:text-ink">{t(lang, "landing.nav.assistant")}</a>
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
@@ -113,10 +86,10 @@ export default async function LandingPage() {
           ) : (
             <>
               <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">
-                Sign in
+                {t(lang, "common.signIn")}
               </Link>
               <Link href="/signup" className="btn btn-primary btn-sm sm:px-4 sm:py-2">
-                Get started
+                {t(lang, "landing.cta.start")}
               </Link>
             </>
           )}
@@ -130,30 +103,29 @@ export default async function LandingPage() {
             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[#7c6cf6] to-[#5b9dff] text-white">
               <Sparkles className="h-2.5 w-2.5" />
             </span>
-            Your AI-powered study workspace
+            {t(lang, "landing.hero.badge")}
             <span className="h-1 w-1 rounded-full bg-muted" />
-            <span className="text-accent">Built for focus</span>
+            <span className="text-accent">{t(lang, "landing.hero.badge2")}</span>
           </div>
 
           <h1 className="animate-enter mx-auto mt-6 max-w-4xl text-[40px] font-extrabold leading-[1.06] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[72px]" style={{ animationDelay: "60ms" }}>
-            Study less scattered.
+            {t(lang, "landing.hero.h1a")}
             <br />
-            <span className="gradient-text">Learn more deeply.</span>
+            <span className="gradient-text">{t(lang, "landing.hero.h1b")}</span>
           </h1>
           <p className="animate-enter mx-auto mt-6 max-w-2xl text-[15px] leading-7 text-ink-2 sm:text-base" style={{ animationDelay: "120ms" }}>
-            Studyflow brings your timetable, tasks, exams, notes and progress into one calm workspace. Add an AI
-            study partner that explains, quizzes and plans with you.
+            {t(lang, "landing.hero.p")}
           </p>
           <div className="animate-enter mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "180ms" }}>
             <Link href={primaryHref} className="btn btn-primary btn-lg w-full sm:w-auto">
               {primaryLabel} <ArrowRight className="h-4 w-4" />
             </Link>
             <a href="#features" className="btn btn-secondary btn-lg w-full sm:w-auto">
-              <Play className="h-3.5 w-3.5" /> See what is inside
+              <Play className="h-3.5 w-3.5" /> {t(lang, "landing.cta.seeInside")}
             </a>
           </div>
           <p className="animate-enter mt-4 text-xs font-medium text-muted" style={{ animationDelay: "220ms" }}>
-            Sign in with email · Private data with row-level security · Bring your own AI key
+            {t(lang, "landing.trust")}
           </p>
 
           {/* Product preview */}
@@ -166,34 +138,34 @@ export default async function LandingPage() {
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                   <span className="mx-auto rounded-md border border-line bg-panel-2 px-3 py-1 text-[10px] font-semibold text-muted">
-                    studyflow · Product preview
+                    {t(lang, "landing.preview.label")}
                   </span>
                   <span className="w-10" />
                 </div>
 
                 <div className="grid md:grid-cols-[190px_1fr]">
                   <div className="hidden border-r border-line bg-sidebar/70 p-4 md:block">
-                    <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.18em] text-muted">Workspace</p>
+                    <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.18em] text-muted">{t(lang, "landing.preview.workspace")}</p>
                     <div className="space-y-1.5">
                       {[
-                        { label: "Overview", icon: Target, active: true },
-                        { label: "AI Assistant", icon: Sparkles },
-                        { label: "Timetable", icon: CalendarRange },
-                        { label: "Tasks", icon: ListChecks },
-                        { label: "Exams", icon: GraduationCap },
-                        { label: "Progress", icon: ChartNoAxesColumnIncreasing },
-                        { label: "Notes", icon: NotebookPen },
+                        { labelKey: "nav.overview", icon: Target, active: true },
+                        { labelKey: "nav.aiAssistant", icon: Sparkles },
+                        { labelKey: "nav.timetable", icon: CalendarRange },
+                        { labelKey: "nav.tasks", icon: ListChecks },
+                        { labelKey: "nav.exams", icon: GraduationCap },
+                        { labelKey: "nav.progress", icon: ChartNoAxesColumnIncreasing },
+                        { labelKey: "nav.notes", icon: NotebookPen },
                       ].map((item) => {
                         const Icon = item.icon;
                         return (
                           <div
-                            key={item.label}
+                            key={item.labelKey}
                             className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[11px] font-semibold ${
                               item.active ? "bg-accent-soft text-ink" : "text-muted"
                             }`}
                           >
                             <Icon className={`h-3.5 w-3.5 ${item.active ? "text-accent" : ""}`} />
-                            {item.label}
+                            {t(lang, item.labelKey)}
                           </div>
                         );
                       })}
@@ -312,12 +284,12 @@ export default async function LandingPage() {
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
-                <article key={feature.title} className="card card-hover group p-6">
+                <article key={feature.titleKey} className="card card-hover group p-6">
                   <span className={`icon-tile h-11 w-11 bg-gradient-to-br ${feature.tone}`}>
                     <Icon className="h-5 w-5" strokeWidth={1.9} />
                   </span>
-                  <h3 className="mt-5 text-base font-bold tracking-tight text-ink">{feature.title}</h3>
-                  <p className="mt-2 text-[13px] leading-6 text-ink-2">{feature.text}</p>
+                  <h3 className="mt-5 text-base font-bold tracking-tight text-ink">{t(lang, feature.titleKey)}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-ink-2">{t(lang, feature.textKey)}</p>
                 </article>
               );
             })}
@@ -386,9 +358,9 @@ export default async function LandingPage() {
         {/* How it works */}
         <section id="how-it-works" className="mx-auto w-full max-w-7xl scroll-mt-10 px-5 py-24 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow mb-3">How it works</p>
+            <p className="eyebrow mb-3">{t(lang, "landing.howItWorks")}</p>
             <h2 className="text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-[42px]">
-              From messy to manageable in three steps.
+              {t(lang, "landing.howItWorks.sub")}
             </h2>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -397,8 +369,8 @@ export default async function LandingPage() {
                 <span className="text-[38px] font-extrabold leading-none tracking-[-0.05em] text-accent/25">
                   {step.number}
                 </span>
-                <h3 className="mt-4 text-base font-bold text-ink">{step.title}</h3>
-                <p className="mt-2 text-[13px] leading-6 text-ink-2">{step.text}</p>
+                <h3 className="mt-4 text-base font-bold text-ink">{t(lang, step.titleKey)}</h3>
+                <p className="mt-2 text-[13px] leading-6 text-ink-2">{t(lang, step.textKey)}</p>
               </div>
             ))}
           </div>
@@ -412,10 +384,10 @@ export default async function LandingPage() {
               <Sparkles className="h-10 w-10" />
             </div>
             <h2 className="relative mx-auto max-w-2xl text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-[42px]">
-              Your next study session starts here.
+              {t(lang, "landing.cta.final")}
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-ink-2">
-              Set up your subjects, plan the week and bring your questions. Studyflow keeps the rest organized.
+              {t(lang, "landing.cta.finalSub")}
             </p>
             <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href={primaryHref} className="btn btn-primary btn-lg w-full sm:w-auto">
@@ -423,7 +395,7 @@ export default async function LandingPage() {
               </Link>
               {!user && (
                 <Link href="/login" className="btn btn-secondary btn-lg w-full sm:w-auto">
-                  Sign in
+                  {t(lang, "common.signIn")}
                 </Link>
               )}
             </div>
@@ -436,18 +408,18 @@ export default async function LandingPage() {
           <Logo />
           <div className="flex flex-col items-center gap-1 sm:items-start">
             <p className="text-xs font-medium text-muted">
-              Plan with purpose. Study with clarity. © {new Date().getFullYear()} Studyflow.
+              {t(lang, "footer.tagline")} © {new Date().getFullYear()} Studyflow.
             </p>
             <p className="text-xs font-medium text-muted">
-              Built by{" "}
-              <span className="font-semibold text-ink">Parth Joshi</span>, founder. Contact:{" "}
+              {t(lang, "footer.builtBy")}{" "}
+              <span className="font-semibold text-ink">Parth Joshi</span>, {t(lang, "footer.founder")}. {t(lang, "footer.contact")}:{" "}
               <a href="mailto:parthjoshiworks@gmail.com" className="font-semibold text-accent underline underline-offset-2">
                 parthjoshiworks@gmail.com
               </a>
             </p>
           </div>
           <div className="flex items-center gap-5 text-xs font-semibold text-ink-2">
-            <a href="#features" className="transition hover:text-ink">Features</a>
+            <a href="#features" className="transition hover:text-ink">{t(lang, "landing.nav.features")}</a>
             <Link href="/login" className="transition hover:text-ink">Sign in</Link>
             <Link href="/signup" className="transition hover:text-ink">Get started</Link>
             <Link href="/privacy" className="transition hover:text-ink">Privacy</Link>
