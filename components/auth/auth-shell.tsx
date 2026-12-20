@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CalendarRange, GraduationCap, Sparkles } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { getLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -75,6 +76,7 @@ export async function AuthShell({ children }: { children: React.ReactNode }) {
           <div className="lg:hidden">
             <Logo />
           </div>
+          <LanguageSwitcher />
           <ThemeToggle />
         </div>
         <div className="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">

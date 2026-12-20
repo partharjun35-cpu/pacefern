@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getLang } from "@/lib/i18n-server";
@@ -78,6 +79,7 @@ export default async function LandingPage() {
           <a href="#assistant" className="transition hover:text-ink">{t(lang, "landing.nav.assistant")}</a>
         </nav>
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           {user ? (
             <Link href="/dashboard" className="btn btn-primary btn-sm sm:px-4 sm:py-2">
