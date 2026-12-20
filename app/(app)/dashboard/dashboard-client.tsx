@@ -49,7 +49,6 @@ import {
   formatHours,
   formatTime,
   getErrorMessage,
-  greetingForHour,
   isTaskOverdue,
   parseDateKey,
   percent,
@@ -250,7 +249,13 @@ export function DashboardClient() {
   if (!data || !stats) return null;
 
   const firstName = (data.profile?.full_name || "").trim().split(/\s+/)[0] || "";
-  const greeting = greetingForHour();
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 12
+      ? t("dashboard.greetingMorning")
+      : hour < 17
+        ? t("dashboard.greetingAfternoon")
+        : t("dashboard.greetingEvening");
   const heading = firstName ? `${greeting}, ${firstName}` : greeting;
   const todayLabel = format(new Date(), "EEEE, MMMM d");
   const upcomingDeadlines = stats.pendingTasks.slice(0, 4);
