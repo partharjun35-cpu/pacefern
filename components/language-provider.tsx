@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 import { DEFAULT_LANG, isLang, LANG_COOKIE, LANG_STORAGE, t, type Lang } from "@/lib/i18n";
 
 type Ctx = {
@@ -23,6 +24,7 @@ const LanguageContext = createContext<Ctx>({
 });
 
 export function LanguageProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const router = useRouter();
   const [lang, setLangState] = useState<Lang>(initial && isLang(initial) ? initial : DEFAULT_LANG);
 
   useEffect(() => {
@@ -42,7 +44,9 @@ export function LanguageProvider({ children, initial }: { children: ReactNode; i
       document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; SameSite=Lax`;
       document.documentElement.lang = l;
     } catch {}
-  }, []);
+    // Re-run server components so server-rendered text matches the new language.
+    router.refresh();
+  }, [router]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
