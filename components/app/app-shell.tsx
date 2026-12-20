@@ -218,7 +218,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] border-r border-line bg-sidebar/85 backdrop-blur-xl lg:block">
         <SidebarContent profile={profile} onSignOut={handleSignOut} signingOut={signingOut} />
       </aside>

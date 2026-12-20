@@ -165,7 +165,7 @@ export function ErrorPanel({ message, onRetry }: { message: string; onRetry?: ()
         !
       </div>
       <h3 className="text-sm font-bold text-ink">Could not load this page</h3>
-      <p className="mt-1.5 max-w-md text-[13px] leading-6 text-muted">{message}</p>
+      <p className="mt-1.5 max-w-md break-words text-[13px] leading-6 text-muted">{message}</p>
       {onRetry && (
         <button type="button" onClick={onRetry} className="btn btn-secondary btn-sm mt-4">
           Try again

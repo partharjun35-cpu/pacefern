@@ -15,7 +15,7 @@ const POINTS = [
 export async function AuthShell({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen overflow-x-hidden">
       <aside className="relative hidden w-[46%] max-w-[640px] overflow-hidden border-r border-line bg-sidebar lg:flex lg:flex-col">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -left-24 top-16 h-80 w-80 rounded-full bg-[#7c6cf6]/25 blur-[100px]" />
