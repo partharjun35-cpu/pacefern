@@ -90,6 +90,12 @@ export async function AuthShell({ children }: { children: React.ReactNode }) {
             {t(lang, "auth.shell.privacy")}
           </Link>
         </div>
+        <p className="pb-6 text-center text-[11px] text-muted">
+          Built by <span className="font-semibold text-ink">Parth Joshi</span>, founder ·{" "}
+          <a href="mailto:parthjoshiworks@gmail.com" className="font-semibold text-accent underline underline-offset-2">
+            parthjoshiworks@gmail.com
+          </a>
+        </p>
       </main>
     </div>
   );
