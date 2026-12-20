@@ -15,6 +15,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   `connect-src 'self'${supabaseUrl ? ` ${supabaseUrl} ${supabaseWs}` : ""}${isDev ? " ws: wss:" : ""}`,
+  "frame-src https:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

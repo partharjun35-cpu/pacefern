@@ -7,6 +7,7 @@ import {
   Bot,
   CalendarRange,
   ChartNoAxesColumnIncreasing,
+  Globe,
   GraduationCap,
   LayoutDashboard,
   ListChecks,
@@ -38,6 +39,7 @@ const NAV = [
       { href: "/exams", label: "Exams", icon: GraduationCap, title: "Exam Preparation" },
       { href: "/progress", label: "Progress", icon: ChartNoAxesColumnIncreasing, title: "Progress Tracker" },
       { href: "/notes", label: "Notes", icon: NotebookPen, title: "Notes" },
+      { href: "/resources", label: "Resources", icon: Globe, title: "Study Apps & Resources" },
     ],
   },
   {

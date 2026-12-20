@@ -130,6 +130,18 @@ create table if not exists public.notes (
 
 create index if not exists notes_user_idx on public.notes (user_id, updated_at desc);
 
+create table if not exists public.resources (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  subject_id uuid references public.subjects(id) on delete set null,
+  title text not null check (char_length(title) between 1 and 120),
+  url text not null check (char_length(url) between 1 and 2000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists resources_user_idx on public.resources (user_id, created_at desc);
+
 -- ----------------------------------------------------------------------------
 -- Updated-at helper
 -- ----------------------------------------------------------------------------
@@ -180,6 +192,11 @@ create trigger notes_set_updated_at
   before update on public.notes
   for each row execute function public.set_updated_at();
 
+drop trigger if exists resources_set_updated_at on public.resources;
+create trigger resources_set_updated_at
+  before update on public.resources
+  for each row execute function public.set_updated_at();
+
 -- ----------------------------------------------------------------------------
 -- New user bootstrap: profile + backfill for existing auth users
 -- ----------------------------------------------------------------------------
@@ -228,6 +245,7 @@ alter table public.exams enable row level security;
 alter table public.exam_chapters enable row level security;
 alter table public.schedule_sessions enable row level security;
 alter table public.notes enable row level security;
+alter table public.resources enable row level security;
 
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on all tables in schema public to authenticated;
@@ -252,7 +270,7 @@ do $$
 declare
   tbl text;
 begin
-  foreach tbl in array array['subjects', 'chapters', 'tasks', 'exam_chapters', 'schedule_sessions', 'notes']
+  foreach tbl in array array['subjects', 'chapters', 'tasks', 'exam_chapters', 'schedule_sessions', 'notes', 'resources']
   loop
     execute format('drop policy if exists "%1$s_select_own" on public.%1$I', tbl);
     execute format(
@@ -322,6 +340,7 @@ begin
   end if;
 
   -- Explicit deletes in case a future table is added without cascade.
+  delete from public.resources where user_id = uid;
   delete from public.notes where user_id = uid;
   delete from public.schedule_sessions where user_id = uid;
   delete from public.exam_chapters where user_id = uid;
