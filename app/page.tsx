@@ -82,7 +82,7 @@ export default async function LandingPage() {
           <LanguageSwitcher />
           <ThemeToggle />
           {user ? (
-            <Link href="/dashboard" className="btn btn-primary btn-sm sm:px-4 sm:py-2">
+            <Link href="/dashboard" className="btn btn-primary btn-sm hidden sm:inline-flex sm:px-4 sm:py-2">
               Open dashboard <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           ) : (
@@ -90,7 +90,7 @@ export default async function LandingPage() {
               <Link href="/login" className="btn btn-ghost btn-sm hidden sm:inline-flex">
                 {t(lang, "common.signIn")}
               </Link>
-              <Link href="/signup" className="btn btn-primary btn-sm sm:px-4 sm:py-2">
+              <Link href="/signup" className="btn btn-primary btn-sm hidden sm:inline-flex sm:px-4 sm:py-2">
                 {t(lang, "landing.cta.start")}
               </Link>
             </>
