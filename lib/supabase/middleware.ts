@@ -49,7 +49,7 @@ export async function updateSession(request: NextRequest) {
 
   if (isProtected && !user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = "/signup";
     url.search = "";
     url.searchParams.set("next", path);
     const redirect = NextResponse.redirect(url);
