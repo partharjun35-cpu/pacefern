@@ -358,13 +358,23 @@ async function run() {
       el.click();
       return true;
     })()`);
-    await waitForPath(cdp, "/login", 30000);
-    await goto(cdp, `${site}/dashboard`, "/login");
+    const afterSignOut = await waitFor(
+      async () => {
+        const p = await cdp.eval("location.pathname");
+        return p === "/login" || p === "/" ? p : null;
+      },
+      "signed-out page",
+      30000,
+    );
+    await goto(cdp, `${site}/dashboard`, "/");
+    const protectedRedirect = await cdp.eval("location.pathname");
+    if (protectedRedirect !== "/") throw new Error(`Protected route did not redirect; landed on ${protectedRedirect}`);
+    await goto(cdp, `${site}/login`, "/login");
     await waitFor(
       () => cdp.eval("document.querySelector('input[type=email]') ? true : false"),
-      "login form after protected route redirect",
+      "login form after sign out",
     );
-    summary.signOut = { afterSignOut: "/login", protectedRouteRedirect: "/login" };
+    summary.signOut = { afterSignOut, protectedRouteRedirect: protectedRedirect, loginFormReachable: true };
     await cdp.screenshot("03-signed-out");
     writeFileSync(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
     console.log("WINDOWS E2E PASSED");

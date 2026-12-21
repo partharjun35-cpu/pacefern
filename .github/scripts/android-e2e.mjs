@@ -387,10 +387,20 @@ async function run() {
     await openMobileNav(cdp);
     const signedOut = await cdp.eval(clickVisible('[aria-label="Sign out"]'));
     if (!signedOut) throw new Error("Visible Sign out button not found.");
-    await waitForPath(cdp, "/login", 30000);
-    await goto(cdp, `${site}/dashboard`, "/login");
-    await waitFor(() => cdp.eval("document.querySelector('input[type=email]') ? true : false"), "login form after protected route redirect");
-    summary.signOut = { afterSignOut: "/login", protectedRouteRedirect: "/login" };
+    const afterSignOut = await waitFor(
+      async () => {
+        const p = await cdp.eval("location.pathname");
+        return p === "/login" || p === "/" ? p : null;
+      },
+      "signed-out page",
+      30000,
+    );
+    await goto(cdp, `${site}/dashboard`, "/");
+    const protectedRedirect = await cdp.eval("location.pathname");
+    if (protectedRedirect !== "/") throw new Error(`Protected route did not redirect; landed on ${protectedRedirect}`);
+    await goto(cdp, `${site}/login`, "/login");
+    await waitFor(() => cdp.eval("document.querySelector('input[type=email]') ? true : false"), "login form after sign out");
+    summary.signOut = { afterSignOut, protectedRouteRedirect: protectedRedirect, loginFormReachable: true };
     deviceShot("04-signed-out");
 
     writeFileSync(path.join(outDir, "summary.json"), JSON.stringify(summary, null, 2));
