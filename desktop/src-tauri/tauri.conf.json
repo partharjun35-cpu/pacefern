@@ -7,19 +7,7 @@
     "frontendDist": "https://pacefern.vercel.app"
   },
   "app": {
-    "windows": [
-      {
-        "label": "main",
-        "title": "PACEFERN",
-        "width": 1280,
-        "height": 840,
-        "minWidth": 960,
-        "minHeight": 640,
-        "center": true,
-        "resizable": true,
-        "fullscreen": false
-      }
-    ],
+    "windows": [],
     "security": {
       "csp": null
     }

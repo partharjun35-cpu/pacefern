@@ -2,7 +2,8 @@
 // protocol (CDP). Runs only in CI on an interactive Windows runner.
 // Set PACEFERN_EXE, PACEFERN_TEST_EMAIL and PACEFERN_TEST_PASSWORD in the env.
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 const exe = process.env.PACEFERN_EXE;
@@ -11,7 +12,7 @@ const password = process.env.PACEFERN_TEST_PASSWORD;
 const port = 9222;
 const outDir = process.env.PACEFERN_E2E_OUT || "artifacts/windows-e2e";
 const site = "https://pacefern.vercel.app";
-const debugArgs = `--remote-debugging-port=${port} --remote-allow-origins=*`;
+const e2eDataDir = path.join(tmpdir(), "pacefern-e2e-webview");
 
 if (!exe || !email || !password) {
   console.error("Missing PACEFERN_EXE, PACEFERN_TEST_EMAIL or PACEFERN_TEST_PASSWORD.");
@@ -115,7 +116,7 @@ class Cdp {
 
 function launch() {
   const child = spawn(exe, [], {
-    env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: debugArgs },
+    env: { ...process.env, PACEFERN_CDP_PORT: String(port) },
     stdio: "ignore",
   });
   child.on("exit", (code, signal) => {
@@ -241,6 +242,7 @@ async function run() {
   let cdp = null;
   try {
     console.log("Launching installed PACEFERN.exe ...");
+    rmSync(e2eDataDir, { recursive: true, force: true });
     app = launch();
     const target = await findTarget();
     console.log(`Connected to WebView2 target: ${target.url}`);
