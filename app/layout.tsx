@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { PwaRegister } from "@/components/pwa-register";
 import { themeInitScript } from "@/lib/theme";
 import { getLang } from "@/lib/i18n-server";
 
@@ -10,12 +11,12 @@ const siteUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "").trim().replace(/\/+$/, "
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
-    default: "Pacefern — Your AI-powered study workspace",
-    template: "%s · Pacefern",
+    default: "PACEFERN — Your AI-powered study workspace",
+    template: "%s · PACEFERN",
   },
   description:
     "Plan your timetable, prepare for exams, track progress and study smarter with an AI study assistant built for students.",
-  applicationName: "Pacefern",
+  applicationName: "PACEFERN",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -28,14 +29,14 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Pacefern",
+    title: "PACEFERN",
   },
   openGraph: {
-    title: "Pacefern — Your AI-powered study workspace",
+    title: "PACEFERN — Your AI-powered study workspace",
     description:
       "Plan your timetable, prepare for exams, track progress and study smarter with an AI study assistant built for students.",
     type: "website",
-    siteName: "Pacefern",
+    siteName: "PACEFERN",
   },
   robots: { index: true, follow: true },
 };
@@ -52,13 +53,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={lang} className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}`,
-          }}
-        />
       </head>
       <body>
+        <PwaRegister />
         <Providers initialLang={lang}>{children}</Providers>
       </body>
     </html>

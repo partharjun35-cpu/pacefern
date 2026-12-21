@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090d" />
+    <title>PACEFERN — You are offline</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(900px 520px at 85% -10%, rgba(91, 157, 255, 0.14), transparent 60%),
+          radial-gradient(800px 500px at 5% -5%, rgba(139, 124, 246, 0.16), transparent 58%),
+          #08090d;
+        color: #f3f4f9;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        text-align: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        padding: 36px 28px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        background: #10121a;
+        box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+      }
+      img {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        box-shadow: 0 12px 32px -10px rgba(124, 108, 246, 0.8);
+      }
+      .brand {
+        margin: 18px 0 0;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+      }
+      h1 {
+        margin: 22px 0 0;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 10px 0 0;
+        color: #b7bccd;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      button {
+        margin-top: 24px;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        background: linear-gradient(90deg, #7c6cf6, #5b8dff);
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img src="/icon-192.png" alt="PACEFERN" width="72" height="72" />
+      <p class="brand">PACEFERN</p>
+      <h1>You are offline</h1>
+      <p>Your study workspace needs an internet connection. Reconnect, then try again.</p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

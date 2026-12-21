@@ -29,3 +29,10 @@ next-env.d.ts
 /freebuff-sites-build/
 /.open-next/
 /.wrangler/
+
+# Native build outputs and local signing material (never commit)
+/artifacts/
+/signing/
+*.keystore
+*.jks
+keystore.properties
