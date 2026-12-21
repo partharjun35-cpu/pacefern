@@ -10,6 +10,10 @@
     "postinstall": "bun scripts/ensure-ast-grep-native.js"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.3",
     "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.4",
@@ -25,6 +29,8 @@
     "postcss": "^8.5.35"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "@opennextjs/cloudflare": "1.20.12",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",

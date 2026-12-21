@@ -52,7 +52,9 @@ await sharp(await maskable(192)).toFile(path.join(root, "public", "icon-maskable
 await sharp(await maskable(512)).toFile(path.join(root, "public", "icon-maskable-512.png"));
 
 // High-resolution square sources for Android (adaptive) and Windows (.ico).
-await sharp(await squareIcon(1024)).toFile(path.join(brandDir, "icon-1024.png"));
+const icon1024 = await squareIcon(1024);
+await sharp(icon1024).toFile(path.join(brandDir, "icon-1024.png"));
+await sharp(icon1024).toFile(path.join(root, "resources", "icon.png"));
 await sharp(await squareIcon(512)).toFile(path.join(brandDir, "icon-512.png"));
 
 const splashArt = await sharp(await squareIcon(360)).png().toBuffer();
@@ -63,5 +65,6 @@ const splash = await sharp({
   .png()
   .toBuffer();
 await sharp(splash).toFile(path.join(brandDir, "splash-2732.png"));
+await sharp(splash).toFile(path.join(root, "resources", "splash.png"));
 
 console.log("Generated favicon, PWA icons, maskable icons, native icon sources and splash image.");
