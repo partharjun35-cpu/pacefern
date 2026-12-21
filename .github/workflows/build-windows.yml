@@ -6,6 +6,7 @@ on:
     paths:
       - "desktop/**"
       - ".github/workflows/build-windows.yml"
+      - ".github/scripts/windows-e2e.mjs"
 
 permissions:
   contents: read
@@ -61,3 +62,24 @@ jobs:
           if (-not $running) { throw "PACEFERN did not stay running after launch." }
           Write-Host "PACEFERN launched: PID $($running[0].Id)"
           $running | Stop-Process -Force
+          "PACEFERN_EXE=$($app.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Run Windows end-to-end test
+        shell: pwsh
+        env:
+          PACEFERN_TEST_EMAIL: ${{ secrets.PACEFERN_TEST_EMAIL }}
+          PACEFERN_TEST_PASSWORD: ${{ secrets.PACEFERN_TEST_PASSWORD }}
+        run: |
+          if (-not $env:PACEFERN_TEST_EMAIL -or -not $env:PACEFERN_TEST_PASSWORD) {
+            throw "PACEFERN_TEST_EMAIL and PACEFERN_TEST_PASSWORD repository secrets are required."
+          }
+          Write-Host "Testing installed executable: $env:PACEFERN_EXE"
+          bun .github/scripts/windows-e2e.mjs
+
+      - name: Upload Windows end-to-end results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PACEFERN-windows-e2e
+          path: artifacts/windows-e2e
+          if-no-files-found: ignore

@@ -204,6 +204,78 @@ After changing Supabase Auth settings, redeploy or wait a moment; no code change
 
 ---
 
+## Installable apps (PWA, Android, Windows)
+
+The live site at https://pacefern.vercel.app is the single source of content for all three installs. The native apps load the hosted site in an Android WebView / Windows WebView2 shell and need an internet connection. They do not bundle a copy of the site.
+
+### PWA (browser install)
+
+- Open the site in Chrome or Edge and use the browser install option, or the in-app install prompt.
+- The service worker (`public/sw.js`) caches only static assets, icons, fonts and `/offline.html`. It never caches pages, API responses, login data or RSC payloads.
+- Cache names are versioned. On a new deployment the page shows an update notice; reload to get the new version.
+- The service worker is skipped inside the native apps so it cannot serve stale content there.
+- Offline, the app shows the branded offline page; signed-in pages do not load until the connection returns.
+
+### Android app
+
+- Shell: Capacitor (`capacitor.config.ts`), app ID `com.pacefern.app`, name `PACEFERN`, version `1.0.0` (versionCode `1`).
+- Manifest: `/android/app/src/main/AndroidManifest.xml`. Cleartext HTTP is disabled and backups are off.
+- Hardware Back uses WebView history and exits only from the first page (`MainActivity.java`).
+- Build the native project after any change to `capacitor.config.ts` or icons:
+
+```bash
+bun install
+bun x cap sync android
+cd android
+./gradlew.bat assembleRelease
+```
+
+The signed APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+
+- Release signing reads `keystore.properties` from the path in the `PACEFERN_KEYSTORE_PROPERTIES` environment variable, or by default from `~/.pacefern-signing/keystore.properties`. The properties file points to the keystore and holds the alias and passwords. Keep both files out of Git; `.gitignore` excludes `*.keystore`, `*.jks`, `keystore.properties` and `artifacts/`.
+- To bump the version, edit `versionName` and increase `versionCode` in `android/app/build.gradle` before you build an update. Android only accepts an update with a higher `versionCode`, signed with the same key.
+- Install on a device with `adb install -r <path-to-apk>` or by opening the APK on the phone. The phone must allow install of the signed release APK.
+- Verify a build with:
+
+```bash
+apksigner verify --print-certs app-release.apk
+zipalign -c -v 4 app-release.apk
+```
+
+### Android keystore backup
+
+Keep the release keystore safe. Losing it means you can no longer update the app on any device that installed it.
+
+1. Copy the whole signing folder (for example `C:\Users\<you>\.pacefern-signing\`) into an encrypted archive or a password manager attachment.
+2. Keep at least two copies in separate places (for example encrypted USB plus cloud storage).
+3. Store the keystore password separately from the archive, for example in a password manager.
+4. Test the backup by restoring it on another machine and running `keytool -list -v -keystore android-release.keystore -alias pacefern`.
+5. Never commit, email or share the keystore or its passwords. Never put them in build logs or CI secrets unless you intend to build signed releases in CI.
+
+### Windows app
+
+- Shell: Tauri 2 (`desktop/`), installer target NSIS, app name `PACEFERN`, version `1.0.0`.
+- The app loads https://pacefern.vercel.app in WebView2 and shares the normal WebView2 cookie storage, so sign-in persists between launches.
+- The installer is built on GitHub Actions (`windows-latest`) by `.github/workflows/build-windows.yml`. The workflow builds the NSIS `.exe`, uploads it as the `PACEFERN-windows-installer` artifact, installs it silently, smoke-tests launch, then runs the end-to-end test (.github/scripts/windows-e2e.mjs) and uploads `PACEFERN-windows-e2e`.
+- Trigger the workflow by pushing changes to `desktop/**` or the workflow file, or run it manually from the Actions tab.
+- The workflow needs the repository secrets `PACEFERN_TEST_EMAIL` and `PACEFERN_TEST_PASSWORD` for a throwaway test account. Do not use a real user account. Set them in GitHub under Settings → Secrets and variables → Actions, or with `gh secret set`.
+- Install the built `.exe` and run PACEFERN from the Start menu. The installer is not code-signed yet, so Windows SmartScreen may show a warning. Smart App Control can block unsigned local builds and installers; do not disable Smart App Control to work around it. Use the CI-built artifact from a trusted source or sign the executable with a code-signing certificate for distribution.
+- Local Tauri builds need Rust, the MSVC build tools, and the WebView2 runtime. On machines with Smart App Control turned on, local unsigned Tauri builds and launches can be blocked by Windows.
+
+### What the native shells do not do yet
+
+- Email confirmation and password reset links open in the browser. After you confirm or reset in the browser, sign in inside the app. Email deep links back into the app are not implemented.
+- Both apps need a live internet connection. Offline use is limited to the PWA offline page in the browser.
+- Native tests run against the hosted site with the throwaway test account. Do not run them against production user accounts.
+
+### End-to-end tests and what was checked
+
+- `.github/scripts/android-e2e.mjs` drives the installed Android APK through its WebView DevTools socket. It clears app data, signs in, checks the mobile drawer navigation, runs a real AI request through `/api/ai`, checks the hardware Back button, force-stops and relaunches to check session persistence, signs out and checks that a protected route redirects to login. It needs `PACEFERN_TEST_EMAIL` and `PACEFERN_TEST_PASSWORD` in the environment and an emulator or device with the APK installed. Evidence and `summary.json` go to `artifacts/android-test/`.
+- `.github/scripts/windows-e2e.mjs` drives the installed Windows app through WebView2 DevTools. It signs in, checks navigation and a real AI request, closes and relaunches to check session persistence, signs out and checks the protected-route redirect. It needs `PACEFERN_EXE`, `PACEFERN_TEST_EMAIL` and `PACEFERN_TEST_PASSWORD`, and the workflow runs it on GitHub Actions. Evidence goes to `artifacts/windows-e2e/`.
+- Both scripts stop at the first failed check and write the error to `summary.json`.
+
+---
+
 ## Account deletion
 
 Settings → **Account** → **Delete my account**. The browser calls `DELETE /api/account`. The route verifies the session with `supabase.auth.getUser()`, then calls the `delete_own_account()` Postgres function. The function only acts on `auth.uid()` and deletes the user's rows from `notes`, `schedule_sessions`, `exam_chapters`, `exams`, `tasks`, `chapters`, `subjects`, `profiles`, then the `auth.users` row. It requires `delete_own_account()` from `supabase/schema.sql` to be installed in the database (run the SQL file again if the UI shows "Account deletion is not set up in the database yet").
