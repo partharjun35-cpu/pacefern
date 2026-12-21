@@ -55,10 +55,10 @@ export default async function LandingPage() {
   const primaryLabel = user ? t(lang, "landing.cta.openDashboard") : t(lang, "landing.cta.startFree");
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-x-hidden">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[900px] overflow-hidden">
-        <div className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[#7c6cf6]/20 blur-[130px]" />
-        <div className="absolute -right-40 top-24 h-[420px] w-[420px] rounded-full bg-[#4f9bff]/15 blur-[120px]" />
+        <div className="absolute -top-40 left-1/2 h-[560px] w-full max-w-[900px] -translate-x-1/2 rounded-full bg-[#7c6cf6]/20 blur-[130px]" />
+        <div className="absolute right-0 top-24 h-[420px] w-[420px] max-w-full rounded-full bg-[#4f9bff]/15 blur-[120px] sm:-right-40" />
         <div
           className="absolute inset-0 opacity-40"
           style={{
@@ -71,7 +71,7 @@ export default async function LandingPage() {
         />
       </div>
 
-      <header className="relative z-20 mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+      <header className="relative z-20 mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-2 px-5 sm:px-8">
         <Logo />
         <nav className="hidden items-center gap-8 text-[13px] font-semibold text-ink-2 md:flex">
           <a href="#features" className="transition hover:text-ink">{t(lang, "landing.nav.features")}</a>
@@ -101,7 +101,7 @@ export default async function LandingPage() {
       <main className="relative z-10">
         {/* Hero */}
         <section className="mx-auto w-full max-w-7xl px-5 pb-10 pt-14 text-center sm:px-8 sm:pt-20">
-          <div className="animate-enter mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3.5 py-1.5 text-[11px] font-bold text-ink-2 backdrop-blur">
+          <div className="animate-enter mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-line bg-panel/70 px-3.5 py-1.5 text-[11px] font-bold text-ink-2 backdrop-blur">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[#7c6cf6] to-[#5b9dff] text-white">
               <Sparkles className="h-2.5 w-2.5" />
             </span>
@@ -110,7 +110,7 @@ export default async function LandingPage() {
             <span className="text-accent">{t(lang, "landing.hero.badge2")}</span>
           </div>
 
-          <h1 className="animate-enter mx-auto mt-6 max-w-4xl text-[40px] font-extrabold leading-[1.06] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[72px]" style={{ animationDelay: "60ms" }}>
+          <h1 className="animate-enter mx-auto mt-6 max-w-full break-words text-[40px] font-extrabold leading-[1.06] tracking-[-0.045em] text-ink sm:max-w-4xl sm:text-6xl lg:text-[72px]" style={{ animationDelay: "60ms" }}>
             {t(lang, "landing.hero.h1a")}
             <br />
             <span className="gradient-text">{t(lang, "landing.hero.h1b")}</span>
@@ -131,8 +131,8 @@ export default async function LandingPage() {
           </p>
 
           {/* Product preview */}
-          <div className="animate-enter relative mx-auto mt-16 max-w-5xl sm:mt-20" style={{ animationDelay: "260ms" }}>
-            <div className="absolute -inset-x-10 -top-10 bottom-0 rounded-[40px] bg-gradient-to-b from-[#7c6cf6]/25 to-transparent blur-3xl" />
+          <div className="animate-enter relative mx-auto mt-16 max-w-5xl overflow-hidden sm:mt-20" style={{ animationDelay: "260ms" }}>
+            <div className="absolute inset-x-0 -top-10 bottom-0 rounded-[40px] bg-gradient-to-b from-[#7c6cf6]/25 to-transparent blur-3xl sm:-inset-x-10" />
             <div className="relative rounded-[26px] border border-line bg-panel/80 p-2 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:rounded-[30px] sm:p-3">
               <div className="overflow-hidden rounded-[18px] border border-line bg-canvas text-left sm:rounded-[22px]">
                 <div className="flex items-center gap-2 border-b border-line bg-panel/70 px-4 py-3">
@@ -145,7 +145,7 @@ export default async function LandingPage() {
                   <span className="w-10" />
                 </div>
 
-                <div className="grid md:grid-cols-[190px_1fr]">
+                <div className="grid grid-cols-1 md:grid-cols-[190px_1fr]">
                   <div className="hidden border-r border-line bg-sidebar/70 p-4 md:block">
                     <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.18em] text-muted">{t(lang, "landing.preview.workspace")}</p>
                     <div className="space-y-1.5">
@@ -174,7 +174,7 @@ export default async function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-6">
+                  <div className="min-w-0 p-4 sm:p-6">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">Today&apos;s focus</p>
@@ -187,7 +187,7 @@ export default async function LandingPage() {
                       </div>
                     </div>
 
-                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                       {[
                         { icon: Sparkles, label: "AI study help", value: "5 modes" },
                         { icon: CalendarRange, label: "Smart sessions", value: "Auto-planned" },
@@ -204,7 +204,7 @@ export default async function LandingPage() {
                       })}
                     </div>
 
-                    <div className="mt-3 grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
+                    <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[1.15fr_0.85fr]">
                       <div className="rounded-xl border border-line bg-panel p-4">
                         <div className="flex items-center justify-between">
                           <p className="text-xs font-bold text-ink">Today&apos;s schedule</p>
@@ -282,7 +282,7 @@ export default async function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
@@ -301,10 +301,10 @@ export default async function LandingPage() {
         {/* AI assistant spotlight */}
         <section id="assistant" className="mx-auto w-full max-w-7xl scroll-mt-10 px-5 py-8 sm:px-8">
           <div className="relative overflow-hidden rounded-[28px] border border-line bg-panel p-6 sm:p-10 lg:p-14">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#7c6cf6]/25 blur-[90px]" />
+            <div className="pointer-events-none absolute right-0 top-0 h-80 w-80 rounded-full bg-[#7c6cf6]/25 blur-[90px] sm:-right-24 sm:-top-24" />
             <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#4f9bff]/20 blur-[90px]" />
-            <div className="relative grid items-center gap-10 lg:grid-cols-2">
-              <div>
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+              <div className="min-w-0">
                 <p className="eyebrow mb-3">AI study assistant</p>
                 <h2 className="text-3xl font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-[40px]">
                   Stuck on a topic? <span className="gradient-text">Talk it through.</span>
@@ -330,7 +330,7 @@ export default async function LandingPage() {
                 </Link>
               </div>
 
-              <div className="space-y-3">
+              <div className="min-w-0 space-y-3">
                 {[
                   { mode: "Explain", prompt: "Explain Newton's third law with a simple example.", tag: "Simple language" },
                   { mode: "Summarize", prompt: "Summarize the chapter on cell division.", tag: "Key ideas + definitions" },
@@ -339,8 +339,8 @@ export default async function LandingPage() {
                 ].map((row, index) => (
                   <div
                     key={row.mode}
-                    className="flex items-center gap-3 rounded-2xl border border-line bg-panel-2/70 p-3.5 backdrop-blur transition hover:border-line-strong"
-                    style={{ marginLeft: `${index * 14}px` }}
+                    className="flex items-center gap-3 rounded-2xl border border-line bg-panel-2/70 p-3.5 backdrop-blur transition hover:border-line-strong sm:ml-[var(--stagger)]"
+                    style={{ "--stagger": `${index * 14}px` } as React.CSSProperties}
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7c6cf6] to-[#5b9dff] text-white">
                       <Sparkles className="h-3.5 w-3.5" />
@@ -365,7 +365,7 @@ export default async function LandingPage() {
               {t(lang, "landing.howItWorks.sub")}
             </h2>
           </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
             {STEPS.map((step) => (
               <div key={step.number} className="relative rounded-2xl border border-line bg-panel/60 p-6">
                 <span className="text-[38px] font-extrabold leading-none tracking-[-0.05em] text-accent/25">
@@ -381,7 +381,7 @@ export default async function LandingPage() {
         {/* CTA */}
         <section className="mx-auto w-full max-w-7xl px-5 pb-24 sm:px-8">
           <div className="relative overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-[#7c6cf6]/20 via-panel to-[#4f9bff]/15 px-6 py-14 text-center sm:px-10">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7c6cf6]/25 blur-[90px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-full max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7c6cf6]/25 blur-[90px]" />
             <div className="pointer-events-none absolute bottom-6 right-8 text-accent/30 animate-float">
               <Sparkles className="h-10 w-10" />
             </div>
@@ -420,7 +420,7 @@ export default async function LandingPage() {
               </a>
             </p>
           </div>
-          <div className="flex items-center gap-5 text-xs font-semibold text-ink-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-ink-2 sm:justify-end">
             <a href="#features" className="transition hover:text-ink">{t(lang, "landing.nav.features")}</a>
             <Link href="/login" className="transition hover:text-ink">Sign in</Link>
             <Link href="/signup" className="transition hover:text-ink">Get started</Link>
