@@ -44,6 +44,32 @@ export async function updateSession(request: NextRequest) {
   }
 
   const path = request.nextUrl.pathname;
+
+  // Supabase falls back to the Site URL when a redirect URL is not in its
+  // allow list. In that case the auth code or token hash lands on the home
+  // page (or another page) instead of /auth/callback. Forward it so the
+  // session is still created and the user does not have to sign in again.
+  const authCode = request.nextUrl.searchParams.get("code");
+  const tokenHash = request.nextUrl.searchParams.get("token_hash");
+  const otpType = request.nextUrl.searchParams.get("type");
+  if (path !== "/auth/callback" && !path.startsWith("/api/") && (authCode || (tokenHash && otpType))) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    url.search = "";
+    if (authCode) url.searchParams.set("code", authCode);
+    if (tokenHash) url.searchParams.set("token_hash", tokenHash);
+    if (otpType) url.searchParams.set("type", otpType);
+    const requestedNext = request.nextUrl.searchParams.get("next");
+    const intent = request.cookies.get("pf_auth_intent")?.value;
+    const isRecovery = otpType === "recovery" || intent === "recovery";
+    const next = requestedNext || (isRecovery ? "/reset-password" : "/dashboard");
+    url.searchParams.set("next", next);
+    const redirect = NextResponse.redirect(url);
+    redirect.cookies.set("pf_auth_intent", "", { maxAge: 0, path: "/" });
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
+  }
+
   const isProtected = PROTECTED_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
   const isAuthPage = AUTH_PAGES.includes(path);
 

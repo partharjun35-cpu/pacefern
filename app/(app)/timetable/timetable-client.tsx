@@ -466,6 +466,25 @@ export function TimetableClient() {
       const rows: Omit<NewSessionInput, "exam_id" | "generated">[] = [];
       let topicCursor = 0;
       let sessionCount = 0;
+      let skippedCount = 0;
+
+      // Keep manual sessions and exam revision plans. They are not deleted by
+      // the generator, so generated study slots must not overlap them.
+      const busyByDate = new Map<string, { start: number; end: number }[]>();
+      for (const session of sessions) {
+        if (session.date < startDate || session.date > endDate) continue;
+        const isOldGeneratedPlanRow =
+          session.generated &&
+          session.exam_id === null &&
+          (session.session_type === "study" || session.session_type === "break");
+        if (isOldGeneratedPlanRow) continue;
+        const start = minutesFromTime(session.start_time);
+        const list = busyByDate.get(session.date) ?? [];
+        list.push({ start, end: start + session.duration_minutes });
+        busyByDate.set(session.date, list);
+      }
+      const isBusy = (dateKey: string, start: number, end: number) =>
+        (busyByDate.get(dateKey) ?? []).some((interval) => start < interval.end && interval.start < end);
 
       for (let offset = 0; offset < weeksCount * 7; offset += 1) {
         const dateKey = addDaysKey(startDate, offset);
@@ -473,6 +492,11 @@ export function TimetableClient() {
 
         for (let slotIndex = 0; slotIndex < slotsPerDay.length; slotIndex += 1) {
           const startMinutes = slotsPerDay[slotIndex];
+          const slotEnd = startMinutes + sessionLength;
+          if (isBusy(dateKey, startMinutes, slotEnd)) {
+            skippedCount += 1;
+            continue;
+          }
           const topic = topics[topicCursor % topics.length];
           topicCursor += 1;
           sessionCount += 1;
@@ -487,15 +511,17 @@ export function TimetableClient() {
             session_type: "study",
           });
 
-          const nextStart = startMinutes + sessionLength + breakLength;
-          const anotherFits = nextStart + sessionLength <= endMin;
-          if (anotherFits) {
+          const breakStart = slotEnd;
+          const nextSlotIsFree = slotsPerDay
+            .slice(slotIndex + 1)
+            .some((slot) => !isBusy(dateKey, slot, slot + sessionLength));
+          if (nextSlotIsFree && !isBusy(dateKey, breakStart, breakStart + breakLength)) {
             rows.push({
               subject_id: null,
               chapter_id: null,
               title: "Break",
               date: dateKey,
-              start_time: timeFromMinutes(startMinutes + sessionLength),
+              start_time: timeFromMinutes(breakStart),
               duration_minutes: breakLength,
               session_type: "break",
             });
@@ -510,6 +536,7 @@ export function TimetableClient() {
         .delete()
         .eq("user_id", user.id)
         .eq("generated", true)
+        .is("exam_id", null)
         .in("session_type", ["study", "break"])
         .gte("date", startDate)
         .lte("date", endDate);
@@ -531,7 +558,11 @@ export function TimetableClient() {
       setAnchor(startDate);
       setView("week");
       await loadData(true);
-      setLastPlan(`Planned ${sessionCount} study session${sessionCount === 1 ? "" : "s"} with breaks included.`);
+      const skippedNote =
+        skippedCount > 0
+          ? ` Skipped ${skippedCount} slot${skippedCount === 1 ? "" : "s"} that overlapped existing sessions.`
+          : "";
+      setLastPlan(`Planned ${sessionCount} study session${sessionCount === 1 ? "" : "s"} with breaks included.${skippedNote}`);
       toast("Your study timetable is ready.");
     } catch (err) {
       setGeneratorError(getErrorMessage(err, "Could not generate the timetable."));
@@ -544,7 +575,6 @@ export function TimetableClient() {
     const subject = session.subject_id ? subjectMap.get(session.subject_id) : null;
     const chapter = session.chapter_id ? chapterMap.get(session.chapter_id) : null;
     const isBreak = session.session_type === "break";
-    const color = isBreak ? "#34d399" : subject?.color || "#8b7cf6";
 
     return (
       <div
@@ -619,7 +649,7 @@ export function TimetableClient() {
           </button>
         )}
         {isBreak && (
-          <span className="absolute right-2.5 top-2.5 text-emerald-500/60" style={{ backgroundColor: color }}>
+          <span className="absolute right-2.5 top-2.5 text-emerald-500/60">
             <Coffee className={large ? "h-4 w-4 text-emerald-500" : "h-3 w-3 text-emerald-500"} />
           </span>
         )}
@@ -819,7 +849,7 @@ export function TimetableClient() {
           <div className="space-y-4 p-5">
             {generatorError && <ErrorBanner message={generatorError} />}
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Labeled label="Start date" htmlFor="gen-start-date">
                 <input
                   id="gen-start-date"
@@ -845,7 +875,7 @@ export function TimetableClient() {
               </Labeled>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Labeled label="Study from" htmlFor="gen-start-time">
                 <input
                   id="gen-start-time"
@@ -866,7 +896,7 @@ export function TimetableClient() {
               </Labeled>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Labeled label="Session length" htmlFor="gen-session-length">
                 <select
                   id="gen-session-length"
@@ -1078,7 +1108,7 @@ export function TimetableClient() {
             </div>
           </div>
 
-                      <Labeled label={t("tasks.taskTitle")} htmlFor="session-title">
+                      <Labeled label={t("timetable.sessionTitle")} htmlFor="session-title">
             <input
               id="session-title"
               value={form.title}
@@ -1134,7 +1164,7 @@ export function TimetableClient() {
           )}
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <Labeled label={t("exams.examDate")} htmlFor="session-date">
+            <Labeled label={t("common.date")} htmlFor="session-date">
               <input
                 id="session-date"
                 type="date"
@@ -1143,7 +1173,7 @@ export function TimetableClient() {
                 className="input px-3"
               />
             </Labeled>
-            <Labeled label={t("exams.startTime")} htmlFor="session-time">
+            <Labeled label={t("timetable.startTime")} htmlFor="session-time">
               <input
                 id="session-time"
                 type="time"
@@ -1181,7 +1211,7 @@ export function TimetableClient() {
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDeleteSession}
         title={t("timetable.deleteSession")}
-        message={`${t("timetable.deleteSessionMsg")} ${editing?.title ?? t("timetable.thisSession")}`}
+        message={`${editing?.title ?? t("timetable.thisSession")} ${t("timetable.deleteSessionMsg")}`}
         confirmLabel={t("timetable.deleteSession")}
         loading={deleting}
       />

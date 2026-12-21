@@ -523,7 +523,7 @@ export function NotesClient() {
       >
         {formError && <ErrorBanner message={formError} />}
         <div className="space-y-4">
-                      <Labeled label={t("tasks.taskTitle")} htmlFor="note-title">
+                      <Labeled label={t("notes.noteTitle")} htmlFor="note-title">
             <input
               id="note-title"
               value={form.title}
@@ -635,7 +635,7 @@ export function NotesClient() {
         }}
         onConfirm={handleDelete}
         title={t("notes.deleteNote")}
-        message={`${t("notes.deleteNoteMsg")} ${deleteTarget?.title ?? t("notes.thisNote")}`}
+        message={`${deleteTarget?.title ?? t("notes.thisNote")} ${t("notes.deleteNoteMsg")}`}
         confirmLabel={t("notes.deleteNote")}
         loading={deleting}
       />

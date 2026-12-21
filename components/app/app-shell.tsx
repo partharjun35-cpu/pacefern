@@ -201,7 +201,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
       }
     }
     return "Pacefern";
-  }, [pathname]);
+  }, [pathname, NAV]);
 
   async function handleSignOut() {
     setSigningOut(true);
@@ -265,7 +265,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
               <Logo href="/dashboard" compact />
             </div>
             <div className="hidden min-w-0 lg:block">
-              <p className="text-[11px] font-semibold text-muted">Workspace</p>
+              <p className="text-[11px] font-semibold text-muted">{t("nav.workspace")}</p>
               <p className="truncate text-sm font-bold tracking-tight text-ink">{pageTitle}</p>
             </div>
             <p className="truncate text-sm font-bold tracking-tight text-ink lg:hidden">{pageTitle}</p>

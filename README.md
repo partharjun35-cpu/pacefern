@@ -187,7 +187,7 @@ These cannot be changed from the code and must be set by you in the Supabase das
    - **Site URL**: `https://your-domain.com`
    - **Redirect URLs**: add `https://your-domain.com/auth/callback` and `https://your-domain.com/reset-password` (keep `http://localhost:3000/auth/callback` for local dev).
    - Wildcard preview URLs are optional: `https://*-your-vercel-team.vercel.app/auth/callback`.
-3. **Authentication → Providers → Email**: keep Email enabled. Turn **Confirm email** ON for production (it is currently OFF in this project's dashboard for local testing). If it stays OFF, anyone can sign up without verifying their email address.
+3. **Authentication → Providers → Email**: keep Email enabled and **Confirm email** ON. It is ON in this project's dashboard; do not turn it off, or anyone can sign up without verifying their email address.
 4. **Authentication → Emails / SMTP**: password reset and confirmation emails use Supabase's built-in email service by default, which has delivery limits. For a real launch, configure **Custom SMTP** (for example Resend, Postmark, SendGrid or Amazon SES) under **Project Settings → Authentication → SMTP Settings**. Until you do, password reset emails may be rate-limited or land in spam.
 5. **Authentication → Rate Limits**: review sign-in, sign-up and email rate limits. The AI route has an in-memory limit of 20 requests per 5 minutes per user; on serverless hosts this is per instance, so keep the Supabase limits conservative.
 6. **Project Settings → API**: confirm **Leaked password protection** is available/enabled under Auth settings if your plan includes it.
@@ -260,7 +260,7 @@ No `service_role` key is used anywhere.
 
 ## Audit notes (December 2026)
 
-- **Auth**: middleware guards all app routes; protected server pages also check `getUser()`; email confirmation and password reset use `/auth/callback` with `sanitizeNextPath`; callback uses only the configured origin for redirects.
+- **Auth**: middleware guards all app routes; protected server pages also check `getUser()`; email confirmation and password reset use `/auth/callback` with `sanitizeNextPath`; callback redirects only to the host that served the request (or a matching `NEXT_PUBLIC_APP_URL`), and middleware forwards fallback `code` / `token_hash` links to `/auth/callback`.
 - **Database**: RLS is enabled on all 8 user tables with owner-only policies. Verified by API test: a second user's insert/update of another owner's row returned 403; unauthenticated requests were blocked.
 - **Secrets**: `service_role` is not referenced in `app/`, `components/` or `lib/`. The AI key is read only in `lib/ai-server.ts` on the server.
 - **Browser**: no `dangerouslySetInnerHTML` except the inline theme script in `app/layout.tsx`; Markdown notes render React elements only.

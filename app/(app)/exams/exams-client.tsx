@@ -938,7 +938,7 @@ export function ExamsClient() {
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDelete}
         title={t("exams.deleteExam")}
-        message={`${t("exams.deleteExamMsg")} ${editing?.title ?? t("exams.thisExam")}`}
+        message={`${editing?.title ?? t("exams.thisExam")} ${t("exams.deleteExamMsg")}`}
         confirmLabel={t("exams.deleteExam")}
         loading={deleting}
       />

@@ -755,7 +755,7 @@ export function SettingsClient() {
               />
             </div>
             <div>
-              <div className="flex items-center gap-1.5" role="group" aria-label="Subject color">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Subject color">
                 {SUBJECT_COLORS.map((color) => (
                   <button
                     key={color.value}
@@ -810,7 +810,7 @@ export function SettingsClient() {
                             maxLength={60}
                             aria-label="Edit subject name"
                           />
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             {SUBJECT_COLORS.map((color) => (
                               <button
                                 key={color.value}

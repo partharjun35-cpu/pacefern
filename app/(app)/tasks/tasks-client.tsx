@@ -664,7 +664,7 @@ export function TasksClient() {
         onClose={() => setConfirmDelete(false)}
         onConfirm={handleDelete}
         title={t("tasks.deleteTask")}
-        message={`${t("tasks.deleteTaskMsg")} ${editing?.title ?? t("tasks.thisTask")}`}
+        message={`${editing?.title ?? t("tasks.thisTask")} ${t("tasks.deleteTaskMsg")}`}
         confirmLabel={t("tasks.deleteTask")}
         loading={deleting}
       />

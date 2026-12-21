@@ -177,7 +177,22 @@ export function getErrorMessage(error: unknown, fallback = "Something went wrong
 
 export function sanitizeNextPath(next: string | null | undefined, fallback = "/dashboard"): string {
   if (!next || !next.startsWith("/") || next.startsWith("//")) return fallback;
-  return next;
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(next);
+  } catch {
+    return fallback;
+  }
+  if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
+  if (decoded.includes("\\") || /[\u0000-\u001f\u007f]/.test(decoded)) return fallback;
+  try {
+    const base = "https://pacefern.invalid";
+    const resolved = new URL(next, base);
+    if (resolved.origin !== base) return fallback;
+    return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return fallback;
+  }
 }
 
 export function truncate(text: string, max = 120): string {

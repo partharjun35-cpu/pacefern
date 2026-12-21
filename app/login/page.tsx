@@ -31,7 +31,9 @@ export default async function LoginPage({
         <>
           {params.error && (
             <div className="mb-4 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-3 text-[13px] font-medium leading-5 text-rose-500">
-              Sign in could not be completed. Please try again.
+              {params.error === "missing_code"
+                ? "This confirmation link is incomplete. Open the latest link from your inbox, or sign in if you already confirmed your email."
+                : "We could not finish signing you in from that email link. If you already confirmed your email, sign in below. Otherwise, open the latest link from your inbox."}
             </div>
           )}
           <LoginForm next={typeof params.next === "string" ? params.next : undefined} />

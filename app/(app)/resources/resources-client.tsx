@@ -428,7 +428,7 @@ export function ResourcesClient() {
         }}
         onConfirm={handleDelete}
         title={t("resources.deleteResource")}
-        message={`${t("resources.deleteResourceMsg")} ${deleteTarget?.title ?? t("resources.thisResource")}`}
+        message={`${deleteTarget?.title ?? t("resources.thisResource")} ${t("resources.deleteResourceMsg")}`}
         confirmLabel={t("resources.deleteResource")}
         loading={deleting}
       />

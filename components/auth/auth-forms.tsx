@@ -221,6 +221,7 @@ export function SignupForm({ next }: { next?: string }) {
         },
       });
       if (signUpError) throw signUpError;
+      document.cookie = "pf_auth_intent=signup; path=/; max-age=3600; SameSite=Lax";
 
       if (data.session) {
         toast("Account created. Welcome to Pacefern.");
@@ -250,6 +251,7 @@ export function SignupForm({ next }: { next?: string }) {
         },
       });
       if (resendError) throw resendError;
+      document.cookie = "pf_auth_intent=signup; path=/; max-age=3600; SameSite=Lax";
       toast("Confirmation email sent again.");
     } catch (err) {
       toast(friendlyAuthError(err), "error");
@@ -269,13 +271,13 @@ export function SignupForm({ next }: { next?: string }) {
           {t("auth.confirmationSent")} <strong className="font-bold text-ink">{sentEmail}</strong>. {t("auth.activateThenSignIn")}
         </p>
         <div className="mt-6 space-y-2.5">
-          <Link href="/login" className="btn btn-primary w-full">
-            {t("auth.goToSignIn")}
-          </Link>
-          <button type="button" onClick={handleResend} disabled={resending} className="btn btn-secondary w-full">
+          <button type="button" onClick={handleResend} disabled={resending} className="btn btn-primary w-full">
             {resending && <Loader2 className="spinner h-4 w-4" />}
             {resending ? t("auth.sending") : t("auth.resendConfirmation")}
           </button>
+          <Link href="/login" className="btn btn-secondary w-full">
+            {t("auth.goToSignIn")}
+          </Link>
         </div>
         <p className="mt-5 text-xs leading-5 text-muted">
           {t("auth.noEmailHint")}
@@ -413,6 +415,7 @@ export function ForgotPasswordForm() {
         redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
       });
       if (resetError) throw resetError;
+      document.cookie = "pf_auth_intent=recovery; path=/; max-age=3600; SameSite=Lax";
       setSent(true);
     } catch (err) {
       setError(friendlyAuthError(err));
