@@ -218,7 +218,7 @@ The live site at https://pacefern.vercel.app is the single source of content for
 
 ### Android app
 
-- Shell: Capacitor (`capacitor.config.ts`), app ID `com.pacefern.app`, name `PACEFERN`, version `1.0.0` (versionCode `1`).
+- Shell: Capacitor (`capacitor.config.ts`), app ID `com.pacefern.app`, name `Pacefern`, version `1.0.1` (versionCode `2`).
 - Manifest: `/android/app/src/main/AndroidManifest.xml`. Cleartext HTTP is disabled and backups are off.
 - Hardware Back uses WebView history and exits only from the first page (`MainActivity.java`).
 - Build the native project after any change to `capacitor.config.ts` or icons:
@@ -254,12 +254,12 @@ Keep the release keystore safe. Losing it means you can no longer update the app
 
 ### Windows app
 
-- Shell: Tauri 2 (`desktop/`), installer target NSIS, app name `PACEFERN`, version `1.0.0`.
+- Shell: Tauri 2 (`desktop/`), installer target NSIS, app name `Pacefern`, version `1.0.1`.
 - The app loads https://pacefern.vercel.app in WebView2 and shares the normal WebView2 cookie storage, so sign-in persists between launches.
 - The installer is built on GitHub Actions (`windows-latest`) by `.github/workflows/build-windows.yml`. The workflow builds the NSIS `.exe`, uploads it as the `PACEFERN-windows-installer` artifact, installs it silently, smoke-tests launch, then runs the end-to-end test (.github/scripts/windows-e2e.mjs) and uploads `PACEFERN-windows-e2e`.
 - Trigger the workflow by pushing changes to `desktop/**` or the workflow file, or run it manually from the Actions tab.
 - The workflow needs the repository secrets `PACEFERN_TEST_EMAIL` and `PACEFERN_TEST_PASSWORD` for a throwaway test account. Do not use a real user account. Set them in GitHub under Settings → Secrets and variables → Actions, or with `gh secret set`.
-- Install the built `.exe` and run PACEFERN from the Start menu. The installer is not code-signed yet, so Windows SmartScreen may show a warning. Smart App Control can block unsigned local builds and installers; do not disable Smart App Control to work around it. Use the CI-built artifact from a trusted source or sign the executable with a code-signing certificate for distribution.
+- Install the built `.exe` and run Pacefern from the Start menu. The installer is not code-signed yet, so Windows SmartScreen may show a warning. Smart App Control can block unsigned local builds and installers; do not disable Smart App Control to work around it. Use the CI-built artifact from a trusted source or sign the executable with a code-signing certificate for distribution.
 - Local Tauri builds need Rust, the MSVC build tools, and the WebView2 runtime. On machines with Smart App Control turned on, local unsigned Tauri builds and launches can be blocked by Windows.
 
 ### What the native shells do not do yet

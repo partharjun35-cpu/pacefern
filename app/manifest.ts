@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "PACEFERN",
-    short_name: "PACEFERN",
+    name: "Pacefern",
+    short_name: "Pacefern",
     description:
       "Plan your timetable, prepare for exams, track progress and study smarter with an AI study assistant built for students.",
     start_url: "/dashboard",

@@ -11,12 +11,12 @@ const siteUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "").trim().replace(/\/+$/, "
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
-    default: "PACEFERN — Your AI-powered study workspace",
-    template: "%s · PACEFERN",
+    default: "Pacefern — Your AI-powered study workspace",
+    template: "%s · Pacefern",
   },
   description:
     "Plan your timetable, prepare for exams, track progress and study smarter with an AI study assistant built for students.",
-  applicationName: "PACEFERN",
+  applicationName: "Pacefern",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "PACEFERN",
+    title: "Pacefern",
   },
   openGraph: {
-    title: "PACEFERN — Your AI-powered study workspace",
+    title: "Pacefern — Your AI-powered study workspace",
     description:
       "Plan your timetable, prepare for exams, track progress and study smarter with an AI study assistant built for students.",
     type: "website",
-    siteName: "PACEFERN",
+    siteName: "Pacefern",
   },
   robots: { index: true, follow: true },
 };

@@ -153,7 +153,7 @@ export function PwaRegister() {
       role="status"
       className="fixed inset-x-3 bottom-3 z-[100] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-line bg-panel p-3 pl-4 shadow-[var(--shadow-pop)] sm:bottom-5"
     >
-      <p className="text-[13px] font-semibold text-ink">A new version of PACEFERN is ready.</p>
+      <p className="text-[13px] font-semibold text-ink">A new version of Pacefern is ready.</p>
       <button type="button" onClick={() => window.location.reload()} className="btn btn-primary btn-sm shrink-0">
         Reload
       </button>

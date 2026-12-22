@@ -1,8 +1,8 @@
 {
   "name": "pacefern-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "PACEFERN Windows desktop shell",
+  "description": "Pacefern Windows desktop shell",
   "scripts": {
     "tauri": "tauri",
     "build": "tauri build"

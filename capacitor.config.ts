@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "com.pacefern.app",
-  appName: "PACEFERN",
+  appName: "Pacefern",
   webDir: "public",
   server: {
     // Load the live Next.js app. Server routes, middleware and Supabase

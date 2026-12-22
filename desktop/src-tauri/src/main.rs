@@ -12,7 +12,7 @@ fn main() {
                 "main",
                 WebviewUrl::External("https://pacefern.vercel.app".parse().expect("valid app URL")),
             )
-            .title("PACEFERN")
+            .title("Pacefern")
             .inner_size(1280.0, 840.0)
             .min_inner_size(960.0, 640.0)
             .center()
@@ -38,5 +38,5 @@ fn main() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("error while running PACEFERN");
+        .expect("error while running Pacefern");
 }

@@ -1,5 +1,5 @@
 /*
- * PACEFERN service worker: static assets only.
+ * Pacefern service worker: static assets only.
  *
  * PRIVATE DATA RULE: this worker never stores page HTML, RSC payloads, API
  * responses, auth routes, Supabase responses, or any navigation response.
@@ -7,7 +7,7 @@
  * from the network; when offline, a public offline page is shown instead.
  */
 const CACHE_PREFIX = "pacefern-static-";
-const CACHE_VERSION = "2026-12-21-1";
+const CACHE_VERSION = "2026-12-22-1";
 const STATIC_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const MAX_STATIC_ENTRIES = 120;
@@ -101,7 +101,7 @@ self.addEventListener("fetch", (event) => {
           const offline = await cache.match(OFFLINE_URL);
           if (offline) return offline;
           return new Response(
-            "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>PACEFERN — Offline</title><body style=\"margin:0;min-height:100vh;display:grid;place-items:center;background:#08090d;color:#f3f4f9;font-family:system-ui,sans-serif;text-align:center\"><div><h1 style=\"margin:0 0 8px\">You are offline</h1><p style=\"margin:0;color:#b7bccd\">Reconnect to the internet to open PACEFERN.</p></div></body></html>",
+            "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Pacefern — Offline</title><body style=\"margin:0;min-height:100vh;display:grid;place-items:center;background:#08090d;color:#f3f4f9;font-family:system-ui,sans-serif;text-align:center\"><div><h1 style=\"margin:0 0 8px\">You are offline</h1><p style=\"margin:0;color:#b7bccd\">Reconnect to the internet to open Pacefern.</p></div></body></html>",
             { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
           );
         }

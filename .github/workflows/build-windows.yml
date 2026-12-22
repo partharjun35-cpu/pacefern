@@ -50,17 +50,17 @@ jobs:
           $process = Start-Process -FilePath $installer.FullName -ArgumentList "/S" -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Installer exited with code $($process.ExitCode)" }
 
-          $dirs = @("$env:LOCALAPPDATA\PACEFERN", "$env:LOCALAPPDATA\Programs\PACEFERN") | Where-Object { Test-Path $_ }
+          $dirs = @("$env:LOCALAPPDATA\Pacefern", "$env:LOCALAPPDATA\Programs\Pacefern", "$env:LOCALAPPDATA\PACEFERN", "$env:LOCALAPPDATA\Programs\PACEFERN") | Where-Object { Test-Path $_ }
           $apps = @($dirs | ForEach-Object { Get-ChildItem $_ -Filter "*.exe" -ErrorAction SilentlyContinue })
-          if ($apps.Count -eq 0) { throw "Installed PACEFERN executable was not found." }
+          if ($apps.Count -eq 0) { throw "Installed Pacefern executable was not found." }
           $app = $apps[0]
           Write-Host "Installed executable: $($app.FullName)"
 
           Start-Process -FilePath $app.FullName
           Start-Sleep -Seconds 15
           $running = Get-Process | Where-Object { $_.Path -eq $app.FullName }
-          if (-not $running) { throw "PACEFERN did not stay running after launch." }
-          Write-Host "PACEFERN launched: PID $($running[0].Id)"
+          if (-not $running) { throw "Pacefern did not stay running after launch." }
+          Write-Host "Pacefern launched: PID $($running[0].Id)"
           $running | Stop-Process -Force
           "PACEFERN_EXE=$($app.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 

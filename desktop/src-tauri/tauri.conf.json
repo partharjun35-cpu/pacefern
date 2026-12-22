@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "PACEFERN",
-  "version": "1.0.0",
+  "productName": "Pacefern",
+  "version": "1.0.1",
   "identifier": "com.pacefern.app",
   "build": {
     "frontendDist": "https://pacefern.vercel.app"
@@ -21,8 +21,8 @@
       "icons/128x128@2x.png",
       "icons/icon.ico"
     ],
-    "shortDescription": "PACEFERN study workspace",
-    "longDescription": "PACEFERN brings your timetable, tasks, exam preparation, notes and progress into one focused study workspace, with an AI study assistant.",
+    "shortDescription": "Pacefern study workspace",
+    "longDescription": "Pacefern brings your timetable, tasks, exam preparation, notes and progress into one focused study workspace, with an AI study assistant.",
     "publisher": "Parth Joshi",
     "copyright": "© 2026 Parth Joshi",
     "windows": {
