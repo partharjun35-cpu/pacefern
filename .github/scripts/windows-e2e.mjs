@@ -130,6 +130,44 @@ function stop(child) {
   spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
 }
 
+// Close the app the way a user does (window close), so WebView2 can save the
+// cookie database to disk before the process exits. Fall back to a forced stop.
+async function closeGracefully(child) {
+  try {
+    const response = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(2000) });
+    const info = await response.json();
+    if (info.webSocketDebuggerUrl) {
+      await new Promise((resolve) => {
+        const ws = new WebSocket(info.webSocketDebuggerUrl);
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          try {
+            ws.close();
+          } catch {
+            // Already closed.
+          }
+          resolve();
+        };
+        ws.addEventListener("open", () => {
+          ws.send(JSON.stringify({ id: 1, method: "Browser.close" }));
+          setTimeout(done, 500);
+        });
+        ws.addEventListener("error", done);
+        setTimeout(done, 3000);
+      });
+    }
+  } catch {
+    // Fall back to a forced stop below.
+  }
+  const started = Date.now();
+  while (child && child.exitCode === null && Date.now() - started < 10000) {
+    await sleep(200);
+  }
+  stop(child);
+}
+
 async function findTarget(timeoutMs = 60000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
@@ -332,8 +370,8 @@ async function run() {
 
     console.log("Step 4: close and relaunch the app, then verify the saved session.");
     cdp.close();
-    stop(app);
-    await sleep(3000);
+    await closeGracefully(app);
+    await sleep(1000);
     app = launch();
     const secondTarget = await findTarget();
     cdp = new Cdp(secondTarget.webSocketDebuggerUrl);
